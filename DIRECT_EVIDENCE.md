@@ -1,6 +1,6 @@
 # Direct original simulation evidence
 
-24 verified original image/recorded CSV files are directly available. PNG images preserve authentic browser simulation captures or diagrams generated from actual definitions/data. The CSVs contain recorded virtual process data. This is not native CODESYS or physical plant evidence. Additional original PNG images are still being transferred.
+44 verified original image/recorded CSV files are directly available. PNG images preserve authentic browser simulation captures or diagrams generated from actual definitions/data. CSVs contain recorded virtual process data. No native CODESYS or physical plant evidence. Additional original PNG images are still being transferred.
 
 - [Sequential-Control/evidence/T5.png](Sequential-Control/evidence/T5.png)
 - [Analog-Process-Control/screenshots/07_pressure_alarm.png](Analog-Process-Control/screenshots/07_pressure_alarm.png)
@@ -26,5 +26,25 @@
 - [Conveyor-Sorting/evidence/ladder_group_4.png](Conveyor-Sorting/evidence/ladder_group_4.png)
 - [Conveyor-Sorting/evidence/ladder_group_1.png](Conveyor-Sorting/evidence/ladder_group_1.png)
 - [Conveyor-Sorting/evidence/ladder_group_3.png](Conveyor-Sorting/evidence/ladder_group_3.png)
+- [Conveyor-Sorting/evidence/ladder_group_5.png](Conveyor-Sorting/evidence/ladder_group_5.png)
+- [Conveyor-Sorting/evidence/ladder_group_6.png](Conveyor-Sorting/evidence/ladder_group_6.png)
+- [PID-Modbus-Process-Station/evidence/HMI_01_Initial.png](PID-Modbus-Process-Station/evidence/HMI_01_Initial.png)
+- [PID-Modbus-Process-Station/evidence/HMI_03_Modbus_Stop.png](PID-Modbus-Process-Station/evidence/HMI_03_Modbus_Stop.png)
+- [PID-Modbus-Process-Station/evidence/HMI_05_Reset.png](PID-Modbus-Process-Station/evidence/HMI_05_Reset.png)
+- [Sequential-Control/evidence/T1.png](Sequential-Control/evidence/T1.png)
+- [PID-Modbus-Process-Station/evidence/HMI_04_Fault_Interlock.png](PID-Modbus-Process-Station/evidence/HMI_04_Fault_Interlock.png)
+- [Sequential-Control/evidence/T2.png](Sequential-Control/evidence/T2.png)
+- [Sequential-Control/evidence/T4.png](Sequential-Control/evidence/T4.png)
+- [Sequential-Control/evidence/T3.png](Sequential-Control/evidence/T3.png)
+- [Sequential-Control/evidence/T4-extra.png](Sequential-Control/evidence/T4-extra.png)
+- [Sequential-Control/evidence/T5-extra.png](Sequential-Control/evidence/T5-extra.png)
+- [Analog-Process-Control/diagrams/cooling_2.png](Analog-Process-Control/diagrams/cooling_2.png)
+- [Analog-Process-Control/diagrams/cooling_1.png](Analog-Process-Control/diagrams/cooling_1.png)
+- [Analog-Process-Control/diagrams/pressure_1.png](Analog-Process-Control/diagrams/pressure_1.png)
+- [Analog-Process-Control/diagrams/scaling_1.png](Analog-Process-Control/diagrams/scaling_1.png)
+- [Analog-Process-Control/diagrams/pressure_3.png](Analog-Process-Control/diagrams/pressure_3.png)
+- [Analog-Process-Control/diagrams/pressure_2.png](Analog-Process-Control/diagrams/pressure_2.png)
+- [Analog-Process-Control/diagrams/signal_block.png](Analog-Process-Control/diagrams/signal_block.png)
+- [Analog-Process-Control/diagrams/tank_1.png](Analog-Process-Control/diagrams/tank_1.png)
 
 See [SHA-256 checksums](EVIDENCE_SHA256SUMS.txt).
