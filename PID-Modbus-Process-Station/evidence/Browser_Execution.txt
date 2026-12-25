@@ -1,0 +1,2 @@
+HMI http://127.0.0.1:41429/ ; Modbus TCP 127.0.0.1:41589
+Browser cases 8 PASS 8

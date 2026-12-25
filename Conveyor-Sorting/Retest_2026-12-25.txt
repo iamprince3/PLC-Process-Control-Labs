@@ -1,0 +1,27 @@
+┌─────────┬────────────────────────────────┬────────┐
+│ (index) │ name                           │ status │
+├─────────┼────────────────────────────────┼────────┤
+│ 0       │ 'T01 Start latch'              │ 'PASS' │
+│ 1       │ 'T02 Stop priority'            │ 'PASS' │
+│ 2       │ 'T03 Sensor triggers sequence' │ 'PASS' │
+│ 3       │ 'T04 Metal diverter'           │ 'PASS' │
+│ 4       │ 'T05 Nonmetal route'           │ 'PASS' │
+│ 5       │ 'T06 TON before PT'            │ 'PASS' │
+│ 6       │ 'T07 TON expiry and CTU'       │ 'PASS' │
+│ 7       │ 'T08 Held sensor anti-repeat'  │ 'PASS' │
+│ 8       │ 'T09 Lot limit'                │ 'PASS' │
+│ 9       │ 'T10 Reject sixth item'        │ 'PASS' │
+│ 10      │ 'T11 Reset lot'                │ 'PASS' │
+│ 11      │ 'T12 E-stop fault'             │ 'PASS' │
+│ 12      │ 'T13 Jam fault'                │ 'PASS' │
+│ 13      │ 'T14 Motor trip'               │ 'PASS' │
+│ 14      │ 'T15 Bin full fault'           │ 'PASS' │
+│ 15      │ 'T16 Reset blocked by fault'   │ 'PASS' │
+│ 16      │ 'T17 Reset after clear'        │ 'PASS' │
+│ 17      │ 'T18 Manual jog'               │ 'PASS' │
+│ 18      │ 'T19 Change mode stops'        │ 'PASS' │
+│ 19      │ 'T20 Motor exclusivity'        │ 'PASS' │
+│ 20      │ 'T21 Stop clears TON'          │ 'PASS' │
+│ 21      │ 'T22 No auto restart'          │ 'PASS' │
+└─────────┴────────────────────────────────┴────────┘
+{"executed":22,"passed":22,"failed":0}

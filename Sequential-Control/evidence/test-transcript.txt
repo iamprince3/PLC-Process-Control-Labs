@@ -1,0 +1,34 @@
+PASS SR-01 Run=ON
+PASS SR-02 Run=OFF
+PASS SR-03 Run=OFF
+PASS SR-04 Run=OFF
+PASS SR-05 First scan OFF; Run=ON
+PASS MI-01 M1=ON, M2=OFF, Lamp1=ON, Lamp2=OFF
+PASS MI-02 M1=ON, M2=OFF
+PASS MI-03 M1=OFF, M2=ON, Lamp1=OFF, Lamp2=ON
+PASS MI-04 M1=OFF, M2=OFF
+PASS MI-05 M1=OFF, M2=OFF
+PASS MI-06 M2=OFF, Lamp2=OFF
+PASS MI-07 256 two-scan input pairs checked; zero conflicts
+PASS FR-01 KF=ON, KR=OFF, LF=ON, LR=OFF
+PASS FR-02 KF=ON, KR=OFF
+PASS FR-03 KF=OFF, KR=ON, LF=OFF, LR=ON
+PASS FR-04 KF=OFF, KR=OFF, LF=OFF, LR=OFF
+PASS FR-05 KF=OFF, KR=OFF
+PASS FR-06 64 two-scan input pairs checked; zero conflicts
+PASS SQ-01 START Motor=ON; Motor=OFF, Processing=ON, CounterCV=0
+PASS SQ-02 4.9 s: CV=0; 5.0 s: CounterCV=1, Motor=ON, Processing=OFF
+PASS SQ-03 CounterCV=1, Motor=ON, Done=OFF
+PASS SQ-04 CounterCV=5, Done=ON, Motor=OFF
+PASS SQ-05 CounterCV=1, Done=OFF, Motor=OFF, Processing=OFF
+PASS SQ-06 CounterCV=0, Done=OFF, Motor=OFF
+PASS SQ-07 CounterCV=0, Processing=ON
+PASS WP-01 Pump=ON, Alarm=OFF, ArmedLamp=ON
+PASS WP-02 Between: Pump=ON; high: Pump=OFF, Alarm=OFF
+PASS WP-03 Mid-level OFF; dry: Pump=ON
+PASS WP-04 JOG held ON; released: Pump=OFF, ArmedLamp=ON
+PASS WP-05 Pump=OFF, Alarm=OFF, ArmedLamp=ON
+PASS WP-06 Pump=OFF, Alarm=ON, ArmedLamp=OFF
+PASS WP-07 After reset OFF; Pump=ON, Alarm=OFF, ArmedLamp=ON
+PASS WP-08 Pump=OFF, ArmedLamp=OFF
+33/33 assertions scenarios passed

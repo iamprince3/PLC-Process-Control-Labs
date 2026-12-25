@@ -1,0 +1,802 @@
+{
+  "format": "Portable LD Networks v1",
+  "scan_ms": 100,
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "Set / Reset Memory",
+      "objective": "Use a Set coil to retain an output and Reset to clear it.",
+      "sequence": [
+        "Tap START: the Set coil energizes Run.",
+        "Release START: no reset is requested, so Run stays energized.",
+        "Press STOP or RESET: the Reset coil clears Run. After releasing STOP/RESET, a new START edge is required."
+      ],
+      "variables": [
+        {
+          "name": "Start",
+          "address": "%IX0.0",
+          "role": "Input",
+          "description": "Momentary start command",
+          "type": "BOOL"
+        },
+        {
+          "name": "Stop",
+          "address": "%IX0.1",
+          "role": "Input",
+          "description": "Logical stop request (TRUE = stop)",
+          "type": "BOOL"
+        },
+        {
+          "name": "Reset",
+          "address": "%IX0.2",
+          "role": "Input",
+          "description": "Return output to initial OFF",
+          "type": "BOOL"
+        },
+        {
+          "name": "Run",
+          "address": "%QX0.0",
+          "role": "Output",
+          "description": "Latched output lamp",
+          "type": "BOOL"
+        },
+        {
+          "name": "StartPulse",
+          "address": "M00 (symbolic)",
+          "role": "Internal",
+          "description": "Start edge",
+          "type": "BOOL"
+        }
+      ],
+      "rungs": [
+        {
+          "label": "Start edge",
+          "expr": "Start",
+          "op": "rise",
+          "target": "StartPulse"
+        },
+        {
+          "label": "Latch output",
+          "expr": "StartPulse & !Stop & !Reset",
+          "op": "set",
+          "target": "Run"
+        },
+        {
+          "label": "Stop / initialize",
+          "expr": "Stop | Reset",
+          "op": "reset",
+          "target": "Run"
+        }
+      ],
+      "notes": [
+        "Set/Reset dominance is explicit: stop and reset inhibit the Set rung and independently clear the latch.",
+        "No persistent or retentive memory across simulator reload."
+      ]
+    },
+    {
+      "id": "T2",
+      "title": "Two-Motor Interlocking",
+      "objective": "Ensure the two simulated motors cannot run simultaneously.",
+      "sequence": [
+        "Tap one START; the opposite motor must be idle.",
+        "Each STOP affects its own motor only.",
+        "A blocked start is not queued. If both START edges arrive in one scan, both starts are rejected."
+      ],
+      "variables": [
+        {
+          "name": "Start1",
+          "address": "%IX0.0",
+          "role": "Input",
+          "description": "Motor M1 start",
+          "type": "BOOL"
+        },
+        {
+          "name": "Stop1",
+          "address": "%IX0.1",
+          "role": "Input",
+          "description": "Motor M1 stop",
+          "type": "BOOL"
+        },
+        {
+          "name": "Start2",
+          "address": "%IX0.2",
+          "role": "Input",
+          "description": "Motor M2 start",
+          "type": "BOOL"
+        },
+        {
+          "name": "Stop2",
+          "address": "%IX0.3",
+          "role": "Input",
+          "description": "Motor M2 stop",
+          "type": "BOOL"
+        },
+        {
+          "name": "M1",
+          "address": "%QX0.0",
+          "role": "Output",
+          "description": "Motor M1 command",
+          "type": "BOOL"
+        },
+        {
+          "name": "M2",
+          "address": "%QX0.1",
+          "role": "Output",
+          "description": "Motor M2 command",
+          "type": "BOOL"
+        },
+        {
+          "name": "Lamp1",
+          "address": "%QX0.2",
+          "role": "Output",
+          "description": "M1 running indication",
+          "type": "BOOL"
+        },
+        {
+          "name": "Lamp2",
+          "address": "%QX0.3",
+          "role": "Output",
+          "description": "M2 running indication",
+          "type": "BOOL"
+        },
+        {
+          "name": "P1",
+          "address": "M00 (symbolic)",
+          "role": "Internal",
+          "description": "M1 start edge",
+          "type": "BOOL"
+        },
+        {
+          "name": "P2",
+          "address": "M01 (symbolic)",
+          "role": "Internal",
+          "description": "M2 start edge",
+          "type": "BOOL"
+        }
+      ],
+      "rungs": [
+        {
+          "label": "M1 start edge",
+          "expr": "Start1",
+          "op": "rise",
+          "target": "P1"
+        },
+        {
+          "label": "M2 start edge",
+          "expr": "Start2",
+          "op": "rise",
+          "target": "P2"
+        },
+        {
+          "label": "Accept M1 only",
+          "expr": "P1 & !P2 & !Stop1 & !M2",
+          "op": "set",
+          "target": "M1"
+        },
+        {
+          "label": "Accept M2 only",
+          "expr": "P2 & !P1 & !Stop2 & !M1",
+          "op": "set",
+          "target": "M2"
+        },
+        {
+          "label": "Stop M1",
+          "expr": "Stop1",
+          "op": "reset",
+          "target": "M1"
+        },
+        {
+          "label": "Stop M2",
+          "expr": "Stop2",
+          "op": "reset",
+          "target": "M2"
+        },
+        {
+          "label": "M1 indicator",
+          "expr": "M1",
+          "op": "coil",
+          "target": "Lamp1"
+        },
+        {
+          "label": "M2 indicator",
+          "expr": "M2",
+          "op": "coil",
+          "target": "Lamp2"
+        }
+      ],
+      "notes": [
+        "Set rungs precede stop rungs so release of one motor and start of the other cannot be accepted in the same scan while the first motor was active.",
+        "Commands/lamps are simulated logic signals, not verified speed or contactor feedback."
+      ]
+    },
+    {
+      "id": "T3",
+      "title": "Forward / Reverse Motor Control",
+      "objective": "Use mutually exclusive direction commands and require a new command after STOP.",
+      "sequence": [
+        "Press FWD or REV from idle. Release the button to retain the selected direction.",
+        "While one direction is active, the opposite command is rejected.",
+        "Press STOP, then reissue the desired direction. Simultaneous FWD and REV edges from idle are rejected."
+      ],
+      "variables": [
+        {
+          "name": "Fwd",
+          "address": "%IX0.0",
+          "role": "Input",
+          "description": "Forward request",
+          "type": "BOOL"
+        },
+        {
+          "name": "Rev",
+          "address": "%IX0.1",
+          "role": "Input",
+          "description": "Reverse request",
+          "type": "BOOL"
+        },
+        {
+          "name": "Stop",
+          "address": "%IX0.2",
+          "role": "Input",
+          "description": "Stop request",
+          "type": "BOOL"
+        },
+        {
+          "name": "KF",
+          "address": "%QX0.0",
+          "role": "Output",
+          "description": "Forward command",
+          "type": "BOOL"
+        },
+        {
+          "name": "KR",
+          "address": "%QX0.1",
+          "role": "Output",
+          "description": "Reverse command",
+          "type": "BOOL"
+        },
+        {
+          "name": "LF",
+          "address": "%QX0.2",
+          "role": "Output",
+          "description": "Forward lamp",
+          "type": "BOOL"
+        },
+        {
+          "name": "LR",
+          "address": "%QX0.3",
+          "role": "Output",
+          "description": "Reverse lamp",
+          "type": "BOOL"
+        },
+        {
+          "name": "PF",
+          "address": "M00 (symbolic)",
+          "role": "Internal",
+          "description": "Forward edge",
+          "type": "BOOL"
+        },
+        {
+          "name": "PR",
+          "address": "M01 (symbolic)",
+          "role": "Internal",
+          "description": "Reverse edge",
+          "type": "BOOL"
+        }
+      ],
+      "rungs": [
+        {
+          "label": "Forward edge",
+          "expr": "Fwd",
+          "op": "rise",
+          "target": "PF"
+        },
+        {
+          "label": "Reverse edge",
+          "expr": "Rev",
+          "op": "rise",
+          "target": "PR"
+        },
+        {
+          "label": "Forward interlock",
+          "expr": "PF & !PR & !Stop & !KR",
+          "op": "set",
+          "target": "KF"
+        },
+        {
+          "label": "Reverse interlock",
+          "expr": "PR & !PF & !Stop & !KF",
+          "op": "set",
+          "target": "KR"
+        },
+        {
+          "label": "Drop forward",
+          "expr": "Stop",
+          "op": "reset",
+          "target": "KF"
+        },
+        {
+          "label": "Drop reverse",
+          "expr": "Stop",
+          "op": "reset",
+          "target": "KR"
+        },
+        {
+          "label": "Forward indicator",
+          "expr": "KF",
+          "op": "coil",
+          "target": "LF"
+        },
+        {
+          "label": "Reverse indicator",
+          "expr": "KR",
+          "op": "coil",
+          "target": "LR"
+        }
+      ],
+      "notes": [
+        "This is a logic simulation only. A real motor requires suitable electrical and mechanical interlocks, protection devices, and a properly designed control circuit.",
+        "No braking, zero-speed feedback, or reversal dead time is modeled."
+      ]
+    },
+    {
+      "id": "T4",
+      "title": "Automatic Conveyor Sequencing",
+      "objective": "Stop and process each sensed item for 5 s; count only completed cycles and stop after five.",
+      "sequence": [
+        "START enables the conveyor unless STOP/RESET or batch completion inhibits it.",
+        "An object sensor rising edge stops the conveyor and starts a 5 s TON.",
+        "After the TON finishes, one CTU increment is recorded. Conveyor clears the station before accepting a fresh sensor edge.",
+        "After five completed objects, the conveyor stops and the completion lamp stays ON until RESET. STOP aborts an in-flight item but preserves earlier completed count; RESET clears the count."
+      ],
+      "variables": [
+        {
+          "name": "Start",
+          "address": "%IX0.0",
+          "role": "Input",
+          "description": "Start or resume an incomplete batch",
+          "type": "BOOL"
+        },
+        {
+          "name": "Stop",
+          "address": "%IX0.1",
+          "role": "Input",
+          "description": "Abort current cycle; retain batch count",
+          "type": "BOOL"
+        },
+        {
+          "name": "Reset",
+          "address": "%IX0.2",
+          "role": "Input",
+          "description": "Reset sequence and count",
+          "type": "BOOL"
+        },
+        {
+          "name": "Sensor",
+          "address": "%IX0.3",
+          "role": "Input",
+          "description": "Object present at processing station",
+          "type": "BOOL"
+        },
+        {
+          "name": "Motor",
+          "address": "%QX0.0",
+          "role": "Output",
+          "description": "Conveyor motor command",
+          "type": "BOOL"
+        },
+        {
+          "name": "Processing",
+          "address": "%QX0.1",
+          "role": "Output",
+          "description": "Processing indicator",
+          "type": "BOOL"
+        },
+        {
+          "name": "Done",
+          "address": "%QX0.2",
+          "role": "Output",
+          "description": "Batch-completion indicator",
+          "type": "BOOL"
+        },
+        {
+          "name": "StartPulse",
+          "address": "M00 (symbolic)",
+          "role": "Internal",
+          "description": "Start edge",
+          "type": "BOOL"
+        },
+        {
+          "name": "ObjectPulse",
+          "address": "M01 (symbolic)",
+          "role": "Internal",
+          "description": "Object edge",
+          "type": "BOOL"
+        },
+        {
+          "name": "AutoRun",
+          "address": "M02 (symbolic)",
+          "role": "Internal",
+          "description": "Start latch",
+          "type": "BOOL"
+        },
+        {
+          "name": "Busy",
+          "address": "M03 (symbolic)",
+          "role": "Internal",
+          "description": "Accept one object",
+          "type": "BOOL"
+        },
+        {
+          "name": "TimerQ",
+          "address": "M04 (symbolic)",
+          "role": "Internal",
+          "description": "Process for 5 seconds",
+          "type": "BOOL"
+        },
+        {
+          "name": "CounterQ",
+          "address": "M05 (symbolic)",
+          "role": "Internal",
+          "description": "Count completed items",
+          "type": "BOOL"
+        },
+        {
+          "name": "CounterCV",
+          "address": "M06 (symbolic)",
+          "role": "Internal",
+          "description": "Count completed items",
+          "type": "INT"
+        },
+        {
+          "name": "Clear",
+          "address": "M07 (symbolic)",
+          "role": "Internal",
+          "description": "Clear station",
+          "type": "BOOL"
+        }
+      ],
+      "rungs": [
+        {
+          "label": "Start edge",
+          "expr": "Start",
+          "op": "rise",
+          "target": "StartPulse"
+        },
+        {
+          "label": "Object edge",
+          "expr": "Sensor",
+          "op": "rise",
+          "target": "ObjectPulse"
+        },
+        {
+          "label": "Start latch",
+          "expr": "StartPulse & !Stop & !Reset & !CounterQ",
+          "op": "set",
+          "target": "AutoRun"
+        },
+        {
+          "label": "Abort latch",
+          "expr": "Stop | Reset | CounterQ",
+          "op": "reset",
+          "target": "AutoRun"
+        },
+        {
+          "label": "Accept one object",
+          "expr": "AutoRun & !Busy & !Clear & ObjectPulse",
+          "op": "set",
+          "target": "Busy"
+        },
+        {
+          "label": "Process for 5 seconds",
+          "expr": "AutoRun & Busy",
+          "op": "ton",
+          "target": "Timer",
+          "preset": 5
+        },
+        {
+          "label": "Count completed items",
+          "expr": "TimerQ",
+          "op": "ctu",
+          "target": "Counter",
+          "preset": 5,
+          "reset": "Reset"
+        },
+        {
+          "label": "Clear station",
+          "expr": "TimerQ & !CounterQ",
+          "op": "set",
+          "target": "Clear"
+        },
+        {
+          "label": "Processing finished / aborted",
+          "expr": "TimerQ | !AutoRun",
+          "op": "reset",
+          "target": "Busy"
+        },
+        {
+          "label": "Station clear / abort",
+          "expr": "!Sensor | !AutoRun | CounterQ",
+          "op": "reset",
+          "target": "Clear"
+        },
+        {
+          "label": "Stop at batch target",
+          "expr": "CounterQ",
+          "op": "reset",
+          "target": "AutoRun"
+        },
+        {
+          "label": "Drive motor",
+          "expr": "AutoRun & !Busy",
+          "op": "coil",
+          "target": "Motor"
+        },
+        {
+          "label": "Processing lamp",
+          "expr": "AutoRun & Busy",
+          "op": "coil",
+          "target": "Processing"
+        },
+        {
+          "label": "Batch done lamp",
+          "expr": "CounterQ",
+          "op": "coil",
+          "target": "Done"
+        }
+      ],
+      "notes": [
+        "Scan interval: 100 ms of simulated time. TON uses 50 elapsed scans after activation. CTU uses the rising edge of TimerQ, counts once, and saturates at its simulated preset.",
+        "If an object sensor was already held when the conveyor was started, clear it and provide a new edge. The sensor is a virtual Boolean switch; no transport, physical feedback or jam-detection model."
+      ]
+    },
+    {
+      "id": "T5",
+      "title": "Automatic Water Pump Control",
+      "objective": "Fill a virtual tank using low/high level contacts, Auto/Manual operation and latched sensor-fault handling.",
+      "sequence": [
+        "Select mode and tap START to arm. In Auto, both probes dry starts filling; low wet/high dry maintains the existing demand; high wet stops filling.",
+        "In Manual, the pump runs only while JOG is held, after arming, and never with the high probe wet.",
+        "High wet with low dry is implausible and latches a fault. STOP, simulated E-STOP, RESET, fault, or a mode change disarms the controller.",
+        "Clear the bad input combination and release E-STOP, pulse RESET, then issue a fresh START."
+      ],
+      "variables": [
+        {
+          "name": "Start",
+          "address": "%IX0.0",
+          "role": "Input",
+          "description": "Momentary arm control",
+          "type": "BOOL"
+        },
+        {
+          "name": "Stop",
+          "address": "%IX0.1",
+          "role": "Input",
+          "description": "Disarm command",
+          "type": "BOOL"
+        },
+        {
+          "name": "Reset",
+          "address": "%IX0.2",
+          "role": "Input",
+          "description": "Acknowledge cleared fault and disarm",
+          "type": "BOOL"
+        },
+        {
+          "name": "Manual",
+          "address": "%IX0.3",
+          "role": "Input",
+          "description": "FALSE Auto; TRUE Manual",
+          "type": "BOOL"
+        },
+        {
+          "name": "Jog",
+          "address": "%IX0.4",
+          "role": "Input",
+          "description": "Manual hold-to-run request",
+          "type": "BOOL"
+        },
+        {
+          "name": "LowWet",
+          "address": "%IX0.5",
+          "role": "Input",
+          "description": "Low probe covered",
+          "type": "BOOL"
+        },
+        {
+          "name": "HighWet",
+          "address": "%IX0.6",
+          "role": "Input",
+          "description": "High probe covered",
+          "type": "BOOL"
+        },
+        {
+          "name": "EStop",
+          "address": "%IX0.7",
+          "role": "Input",
+          "description": "Simulated emergency-stop request",
+          "type": "BOOL"
+        },
+        {
+          "name": "Pump",
+          "address": "%QX0.0",
+          "role": "Output",
+          "description": "Virtual fill pump command",
+          "type": "BOOL"
+        },
+        {
+          "name": "Alarm",
+          "address": "%QX0.1",
+          "role": "Output",
+          "description": "Sensor fault or simulated E-STOP",
+          "type": "BOOL"
+        },
+        {
+          "name": "AutoLamp",
+          "address": "%QX0.2",
+          "role": "Output",
+          "description": "Auto selected",
+          "type": "BOOL"
+        },
+        {
+          "name": "ArmedLamp",
+          "address": "%QX0.3",
+          "role": "Output",
+          "description": "Control armed",
+          "type": "BOOL"
+        },
+        {
+          "name": "StartPulse",
+          "address": "M00 (symbolic)",
+          "role": "Internal",
+          "description": "Start edge",
+          "type": "BOOL"
+        },
+        {
+          "name": "ManualPulse",
+          "address": "M01 (symbolic)",
+          "role": "Internal",
+          "description": "Manual mode entered",
+          "type": "BOOL"
+        },
+        {
+          "name": "AutoPulse",
+          "address": "M02 (symbolic)",
+          "role": "Internal",
+          "description": "Auto mode entered",
+          "type": "BOOL"
+        },
+        {
+          "name": "Bad",
+          "address": "M03 (symbolic)",
+          "role": "Internal",
+          "description": "Detect contradictory probes",
+          "type": "BOOL"
+        },
+        {
+          "name": "Fault",
+          "address": "M04 (symbolic)",
+          "role": "Internal",
+          "description": "Latch probe fault",
+          "type": "BOOL"
+        },
+        {
+          "name": "Disarm",
+          "address": "M05 (symbolic)",
+          "role": "Internal",
+          "description": "Disarm conditions",
+          "type": "BOOL"
+        },
+        {
+          "name": "Armed",
+          "address": "M06 (symbolic)",
+          "role": "Internal",
+          "description": "Arm logic",
+          "type": "BOOL"
+        },
+        {
+          "name": "Demand",
+          "address": "M07 (symbolic)",
+          "role": "Internal",
+          "description": "Fill when both probes dry",
+          "type": "BOOL"
+        }
+      ],
+      "rungs": [
+        {
+          "label": "Start edge",
+          "expr": "Start",
+          "op": "rise",
+          "target": "StartPulse"
+        },
+        {
+          "label": "Manual mode entered",
+          "expr": "Manual",
+          "op": "rise",
+          "target": "ManualPulse"
+        },
+        {
+          "label": "Auto mode entered",
+          "expr": "!Manual",
+          "op": "rise",
+          "target": "AutoPulse"
+        },
+        {
+          "label": "Detect contradictory probes",
+          "expr": "HighWet & !LowWet",
+          "op": "coil",
+          "target": "Bad"
+        },
+        {
+          "label": "Latch probe fault",
+          "expr": "Bad",
+          "op": "set",
+          "target": "Fault"
+        },
+        {
+          "label": "Acknowledge only when valid",
+          "expr": "Reset & !Bad & !EStop",
+          "op": "reset",
+          "target": "Fault"
+        },
+        {
+          "label": "Disarm conditions",
+          "expr": "Stop | Reset | EStop | Fault | ManualPulse | AutoPulse",
+          "op": "coil",
+          "target": "Disarm"
+        },
+        {
+          "label": "Arm logic",
+          "expr": "StartPulse & !Disarm",
+          "op": "set",
+          "target": "Armed"
+        },
+        {
+          "label": "Disarm logic",
+          "expr": "Disarm",
+          "op": "reset",
+          "target": "Armed"
+        },
+        {
+          "label": "Fill when both probes dry",
+          "expr": "Armed & !Manual & !LowWet & !HighWet",
+          "op": "set",
+          "target": "Demand"
+        },
+        {
+          "label": "Clear demand",
+          "expr": "!Armed | Manual | HighWet",
+          "op": "reset",
+          "target": "Demand"
+        },
+        {
+          "label": "Pump permission",
+          "expr": "Armed & !HighWet & !Fault & !EStop & ((!Manual & Demand) | (Manual & Jog))",
+          "op": "coil",
+          "target": "Pump"
+        },
+        {
+          "label": "Alarm indicator",
+          "expr": "Fault | EStop",
+          "op": "coil",
+          "target": "Alarm"
+        },
+        {
+          "label": "Auto selection indicator",
+          "expr": "!Manual",
+          "op": "coil",
+          "target": "AutoLamp"
+        },
+        {
+          "label": "Armed indicator",
+          "expr": "Armed",
+          "op": "coil",
+          "target": "ArmedLamp"
+        }
+      ],
+      "notes": [
+        "Wet-probe convention: (low, high) = (0,0) below low; (1,0) between; (1,1) at/above high; (0,1) invalid. No analog tank model, dry-run flow or real E-STOP wiring is implied.",
+        "For an actual installation, design independent safety functions and suitable protection following applicable engineering requirements. This project controls no hardware."
+      ]
+    }
+  ]
+}

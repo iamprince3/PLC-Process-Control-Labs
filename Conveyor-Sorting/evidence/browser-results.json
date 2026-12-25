@@ -1,0 +1,95 @@
+{
+  "executed": 9,
+  "passed": 9,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "Initial state",
+      "actual": false,
+      "expected": false,
+      "status": "PASS"
+    },
+    {
+      "name": "START drives M1",
+      "actual": true,
+      "expected": true,
+      "status": "PASS"
+    },
+    {
+      "name": "Detected object switches M1/M2",
+      "actual": [
+        false,
+        true,
+        true
+      ],
+      "expected": [
+        false,
+        true,
+        true
+      ],
+      "status": "PASS"
+    },
+    {
+      "name": "Completed metal count",
+      "actual": 1,
+      "expected": 1,
+      "status": "PASS"
+    },
+    {
+      "name": "Lot completion",
+      "actual": [
+        5,
+        3,
+        2,
+        false
+      ],
+      "expected": [
+        5,
+        3,
+        2,
+        false
+      ],
+      "status": "PASS"
+    },
+    {
+      "name": "Jam stops motors and latches fault",
+      "actual": [
+        false,
+        false,
+        true
+      ],
+      "expected": [
+        false,
+        false,
+        true
+      ],
+      "status": "PASS"
+    },
+    {
+      "name": "Manual jog",
+      "actual": [
+        true,
+        false,
+        0
+      ],
+      "expected": [
+        true,
+        false,
+        0
+      ],
+      "status": "PASS"
+    },
+    {
+      "name": "All rung definitions shown in monitor",
+      "actual": 5,
+      "expected": 5,
+      "status": "PASS"
+    },
+    {
+      "name": "No runtime JavaScript errors",
+      "actual": 0,
+      "expected": 0,
+      "status": "PASS"
+    }
+  ]
+}

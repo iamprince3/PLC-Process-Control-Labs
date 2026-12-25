@@ -1,0 +1,3076 @@
+{
+  "engine": "Week4PLC ladder-equivalent scan interpreter",
+  "runtime": "v24.24.0",
+  "generated_utc": "2026-12-23T03:51:26.112Z",
+  "suites": [
+    {
+      "name": "scaling",
+      "rows": [
+        {
+          "label": "Zero endpoint",
+          "inputs": {
+            "raw": 0
+          },
+          "expected": {
+            "temperature": 0,
+            "valid": true,
+            "sensorFault": false
+          },
+          "actual": {
+            "temperature": 0,
+            "valid": true,
+            "sensorFault": false
+          },
+          "pass": true,
+          "error": null,
+          "networkTrace": [
+            {
+              "id": "N1",
+              "power": true,
+              "target": "valid",
+              "value": true
+            },
+            {
+              "id": "N2",
+              "power": true,
+              "target": "temperature",
+              "value": 0
+            },
+            {
+              "id": "N3",
+              "power": false,
+              "target": "sensorFault",
+              "value": false
+            }
+          ]
+        },
+        {
+          "label": "Quarter scale",
+          "inputs": {
+            "raw": 250
+          },
+          "expected": {
+            "temperature": 25
+          },
+          "actual": {
+            "temperature": 25
+          },
+          "pass": true,
+          "error": null,
+          "networkTrace": [
+            {
+              "id": "N1",
+              "power": true,
+              "target": "valid",
+              "value": true
+            },
+            {
+              "id": "N2",
+              "power": true,
+              "target": "temperature",
+              "value": 25
+            },
+            {
+              "id": "N3",
+              "power": false,
+              "target": "sensorFault",
+              "value": false
+            }
+          ]
+        },
+        {
+          "label": "Mid-scale",
+          "inputs": {
+            "raw": 500
+          },
+          "expected": {
+            "temperature": 50
+          },
+          "actual": {
+            "temperature": 50
+          },
+          "pass": true,
+          "error": null,
+          "networkTrace": [
+            {
+              "id": "N1",
+              "power": true,
+              "target": "valid",
+              "value": true
+            },
+            {
+              "id": "N2",
+              "power": true,
+              "target": "temperature",
+              "value": 50
+            },
+            {
+              "id": "N3",
+              "power": false,
+              "target": "sensorFault",
+              "value": false
+            }
+          ]
+        },
+        {
+          "label": "Three-quarter scale",
+          "inputs": {
+            "raw": 750
+          },
+          "expected": {
+            "temperature": 75
+          },
+          "actual": {
+            "temperature": 75
+          },
+          "pass": true,
+          "error": null,
+          "networkTrace": [
+            {
+              "id": "N1",
+              "power": true,
+              "target": "valid",
+              "value": true
+            },
+            {
+              "id": "N2",
+              "power": true,
+              "target": "temperature",
+              "value": 75
+            },
+            {
+              "id": "N3",
+              "power": false,
+              "target": "sensorFault",
+              "value": false
+            }
+          ]
+        },
+        {
+          "label": "Full scale",
+          "inputs": {
+            "raw": 1000
+          },
+          "expected": {
+            "temperature": 100
+          },
+          "actual": {
+            "temperature": 100
+          },
+          "pass": true,
+          "error": null,
+          "networkTrace": [
+            {
+              "id": "N1",
+              "power": true,
+              "target": "valid",
+              "value": true
+            },
+            {
+              "id": "N2",
+              "power": true,
+              "target": "temperature",
+              "value": 100
+            },
+            {
+              "id": "N3",
+              "power": false,
+              "target": "sensorFault",
+              "value": false
+            }
+          ]
+        },
+        {
+          "label": "Below input range",
+          "inputs": {
+            "raw": -1
+          },
+          "expected": {
+            "temperature": null,
+            "sensorFault": true
+          },
+          "actual": {
+            "temperature": null,
+            "sensorFault": true
+          },
+          "pass": true,
+          "error": null,
+          "networkTrace": [
+            {
+              "id": "N1",
+              "power": false,
+              "target": "valid",
+              "value": false
+            },
+            {
+              "id": "N2",
+              "power": false,
+              "target": "temperature",
+              "value": null
+            },
+            {
+              "id": "N3",
+              "power": true,
+              "target": "sensorFault",
+              "value": true
+            }
+          ]
+        },
+        {
+          "label": "Above input range",
+          "inputs": {
+            "raw": 1001
+          },
+          "expected": {
+            "temperature": null,
+            "sensorFault": true
+          },
+          "actual": {
+            "temperature": null,
+            "sensorFault": true
+          },
+          "pass": true,
+          "error": null,
+          "networkTrace": [
+            {
+              "id": "N1",
+              "power": false,
+              "target": "valid",
+              "value": false
+            },
+            {
+              "id": "N2",
+              "power": false,
+              "target": "temperature",
+              "value": null
+            },
+            {
+              "id": "N3",
+              "power": true,
+              "target": "sensorFault",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cooling",
+      "rows": [
+        {
+          "label": "29°C idle",
+          "inputs": {
+            "raw": 290
+          },
+          "expected": {
+            "fan": false,
+            "alarm": false
+          },
+          "actual": {
+            "fan": false,
+            "alarm": false
+          },
+          "pass": true,
+          "error": null,
+          "networkTrace": [
+            {
+              "id": "N1",
+              "power": true,
+              "target": "valid",
+              "value": true
+            },
+            {
+              "id": "N2",
+              "power": true,
+              "target": "temperature",
+              "value": 29
+            },
+            {
+              "id": "N3",
+              "power": false,
+              "target": "sensorFault",
+              "value": false
+            },
+            {
+              "id": "N4",
+              "power": false,
+              "target": "fan",
+              "value": false
+            },
+            {
+              "id": "N5",
+              "power": true,
+              "target": "fan",
+              "value": false
+            },
+            {
+              "id": "N6",
+              "power": false,
+              "target": "fan",
+              "value": false
+            },
+            {
+              "id": "N7",
+              "power": false,
+              "target": "alarm",
+              "value": false
+            },
+            {
+              "id": "N8",
+              "power": true,
+              "target": "alarm",
+              "value": false
+            }
+          ]
+        },
+        {
+          "label": "35°C exact start",
+          "inputs": {
+            "raw": 350
+          },
+          "expected": {
+            "fan": true,
+            "alarm": false
+          },
+          "actual": {
+            "fan": true,
+            "alarm": false
+          },
+          "pass": true,
+          "error": null,
+          "networkTrace": [
+            {
+              "id": "N1",
+              "power": true,
+              "target": "valid",
+              "value": true
+            },
+            {
+              "id": "N2",
+              "power": true,
+              "target": "temperature",
+              "value": 35
+            },
+            {
+              "id": "N3",
+              "power": false,
+              "target": "sensorFault",
+              "value": false
+            },
+            {
+              "id": "N4",
+              "power": true,
+              "target": "fan",
+              "value": true
+            },
+            {
+              "id": "N5",
+              "power": false,
+              "target": "fan",
+              "value": true
+            },
+            {
+              "id": "N6",
+              "power": false,
+              "target": "fan",
+              "value": true
+            },
+            {
+              "id": "N7",
+              "power": false,
+              "target": "alarm",
+              "value": false
+            },
+            {
+              "id": "N8",
+              "power": true,
+              "target": "alarm",
+              "value": false
+            }
+          ]
+        },
+        {
+          "label": "34°C hold",
+          "inputs": {
+            "raw": 340
+          },
+          "expected": {
+            "fan": true,
+            "alarm": false
+          },
+          "actual": {
+            "fan": true,
+            "alarm": false
+          },
+          "pass": true,
+          "error": null,
+          "networkTrace": [
+            {
+              "id": "N1",
+              "power": true,
+              "target": "valid",
+              "value": true
+            },
+            {
+              "id": "N2",
+              "power": true,
+              "target": "temperature",
+              "value": 34
+            },
+            {
+              "id": "N3",
+              "power": false,
+              "target": "sensorFault",
+              "value": false
+            },
+            {
+              "id": "N4",
+              "power": false,
+              "target": "fan",
+              "value": true
+            },
+            {
+              "id": "N5",
+              "power": false,
+              "target": "fan",
+              "value": true
+            },
+            {
+              "id": "N6",
+              "power": false,
+              "target": "fan",
+              "value": true
+            },
+            {
+              "id": "N7",
+              "power": false,
+              "target": "alarm",
+              "value": false
+            },
+            {
+              "id": "N8",
+              "power": true,
+              "target": "alarm",
+              "value": false
+            }
+          ]
+        },
+        {
+          "label": "30°C exact hold",
+          "inputs": {
+            "raw": 300
+          },
+          "expected": {
+            "fan": true,
+            "alarm": false
+          },
+          "actual": {
+            "fan": true,
+            "alarm": false
+          },
+          "pass": true,
+          "error": null,
+          "networkTrace": [
+            {
+              "id": "N1",
+              "power": true,
+              "target": "valid",
+              "value": true
+            },
+            {
+              "id": "N2",
+              "power": true,
+              "target": "temperature",
+              "value": 30
+            },
+            {
+              "id": "N3",
+              "power": false,
+              "target": "sensorFault",
+              "value": false
+            },
+            {
+              "id": "N4",
+              "power": false,
+              "target": "fan",
+              "value": true
+            },
+            {
+              "id": "N5",
+              "power": false,
+              "target": "fan",
+              "value": true
+            },
+            {
+              "id": "N6",
+              "power": false,
+              "target": "fan",
+              "value": true
+            },
+            {
+              "id": "N7",
+              "power": false,
+              "target": "alarm",
+              "value": false
+            },
+            {
+              "id": "N8",
+              "power": true,
+              "target": "alarm",
+              "value": false
+            }
+          ]
+        },
+        {
+          "label": "29.9°C release",
+          "inputs": {
+            "raw": 299
+          },
+          "expected": {
+            "fan": false,
+            "alarm": false
+          },
+          "actual": {
+            "fan": false,
+            "alarm": false
+          },
+          "pass": true,
+          "error": null,
+          "networkTrace": [
+            {
+              "id": "N1",
+              "power": true,
+              "target": "valid",
+              "value": true
+            },
+            {
+              "id": "N2",
+              "power": true,
+              "target": "temperature",
+              "value": 29.9
+            },
+            {
+              "id": "N3",
+              "power": false,
+              "target": "sensorFault",
+              "value": false
+            },
+            {
+              "id": "N4",
+              "power": false,
+              "target": "fan",
+              "value": true
+            },
+            {
+              "id": "N5",
+              "power": true,
+              "target": "fan",
+              "value": false
+            },
+            {
+              "id": "N6",
+              "power": false,
+              "target": "fan",
+              "value": false
+            },
+            {
+              "id": "N7",
+              "power": false,
+              "target": "alarm",
+              "value": false
+            },
+            {
+              "id": "N8",
+              "power": true,
+              "target": "alarm",
+              "value": false
+            }
+          ]
+        },
+        {
+          "label": "45°C exact alarm",
+          "inputs": {
+            "raw": 450
+          },
+          "expected": {
+            "fan": true,
+            "alarm": true
+          },
+          "actual": {
+            "fan": true,
+            "alarm": true
+          },
+          "pass": true,
+          "error": null,
+          "networkTrace": [
+            {
+              "id": "N1",
+              "power": true,
+              "target": "valid",
+              "value": true
+            },
+            {
+              "id": "N2",
+              "power": true,
+              "target": "temperature",
+              "value": 45
+            },
+            {
+              "id": "N3",
+              "power": false,
+              "target": "sensorFault",
+              "value": false
+            },
+            {
+              "id": "N4",
+              "power": true,
+              "target": "fan",
+              "value": true
+            },
+            {
+              "id": "N5",
+              "power": false,
+              "target": "fan",
+              "value": true
+            },
+            {
+              "id": "N6",
+              "power": false,
+              "target": "fan",
+              "value": true
+            },
+            {
+              "id": "N7",
+              "power": true,
+              "target": "alarm",
+              "value": true
+            },
+            {
+              "id": "N8",
+              "power": false,
+              "target": "alarm",
+              "value": true
+            }
+          ]
+        },
+        {
+          "label": "40°C exact alarm hold",
+          "inputs": {
+            "raw": 400
+          },
+          "expected": {
+            "fan": true,
+            "alarm": true
+          },
+          "actual": {
+            "fan": true,
+            "alarm": true
+          },
+          "pass": true,
+          "error": null,
+          "networkTrace": [
+            {
+              "id": "N1",
+              "power": true,
+              "target": "valid",
+              "value": true
+            },
+            {
+              "id": "N2",
+              "power": true,
+              "target": "temperature",
+              "value": 40
+            },
+            {
+              "id": "N3",
+              "power": false,
+              "target": "sensorFault",
+              "value": false
+            },
+            {
+              "id": "N4",
+              "power": true,
+              "target": "fan",
+              "value": true
+            },
+            {
+              "id": "N5",
+              "power": false,
+              "target": "fan",
+              "value": true
+            },
+            {
+              "id": "N6",
+              "power": false,
+              "target": "fan",
+              "value": true
+            },
+            {
+              "id": "N7",
+              "power": false,
+              "target": "alarm",
+              "value": true
+            },
+            {
+              "id": "N8",
+              "power": false,
+              "target": "alarm",
+              "value": true
+            }
+          ]
+        },
+        {
+          "label": "39.9°C alarm reset",
+          "inputs": {
+            "raw": 399
+          },
+          "expected": {
+            "fan": true,
+            "alarm": false
+          },
+          "actual": {
+            "fan": true,
+            "alarm": false
+          },
+          "pass": true,
+          "error": null,
+          "networkTrace": [
+            {
+              "id": "N1",
+              "power": true,
+              "target": "valid",
+              "value": true
+            },
+            {
+              "id": "N2",
+              "power": true,
+              "target": "temperature",
+              "value": 39.9
+            },
+            {
+              "id": "N3",
+              "power": false,
+              "target": "sensorFault",
+              "value": false
+            },
+            {
+              "id": "N4",
+              "power": true,
+              "target": "fan",
+              "value": true
+            },
+            {
+              "id": "N5",
+              "power": false,
+              "target": "fan",
+              "value": true
+            },
+            {
+              "id": "N6",
+              "power": false,
+              "target": "fan",
+              "value": true
+            },
+            {
+              "id": "N7",
+              "power": false,
+              "target": "alarm",
+              "value": true
+            },
+            {
+              "id": "N8",
+              "power": true,
+              "target": "alarm",
+              "value": false
+            }
+          ]
+        },
+        {
+          "label": "Invalid signal inhibits fan",
+          "inputs": {
+            "raw": 1001
+          },
+          "expected": {
+            "fan": false,
+            "sensorFault": true,
+            "temperature": null
+          },
+          "actual": {
+            "fan": false,
+            "sensorFault": true,
+            "temperature": null
+          },
+          "pass": true,
+          "error": null,
+          "networkTrace": [
+            {
+              "id": "N1",
+              "power": false,
+              "target": "valid",
+              "value": false
+            },
+            {
+              "id": "N2",
+              "power": false,
+              "target": "temperature",
+              "value": null
+            },
+            {
+              "id": "N3",
+              "power": true,
+              "target": "sensorFault",
+              "value": true
+            },
+            {
+              "id": "N4",
+              "power": false,
+              "target": "fan",
+              "value": true
+            },
+            {
+              "id": "N5",
+              "power": false,
+              "target": "fan",
+              "value": true
+            },
+            {
+              "id": "N6",
+              "power": true,
+              "target": "fan",
+              "value": false
+            },
+            {
+              "id": "N7",
+              "power": false,
+              "target": "alarm",
+              "value": false
+            },
+            {
+              "id": "N8",
+              "power": false,
+              "target": "alarm",
+              "value": false
+            }
+          ]
+        },
+        {
+          "label": "Valid recovery",
+          "inputs": {
+            "raw": 290
+          },
+          "expected": {
+            "fan": false,
+            "alarm": false,
+            "sensorFault": false
+          },
+          "actual": {
+            "fan": false,
+            "alarm": false,
+            "sensorFault": false
+          },
+          "pass": true,
+          "error": null,
+          "networkTrace": [
+            {
+              "id": "N1",
+              "power": true,
+              "target": "valid",
+              "value": true
+            },
+            {
+              "id": "N2",
+              "power": true,
+              "target": "temperature",
+              "value": 29
+            },
+            {
+              "id": "N3",
+              "power": false,
+              "target": "sensorFault",
+              "value": false
+            },
+            {
+              "id": "N4",
+              "power": false,
+              "target": "fan",
+              "value": false
+            },
+            {
+              "id": "N5",
+              "power": true,
+              "target": "fan",
+              "value": false
+            },
+            {
+              "id": "N6",
+              "power": false,
+              "target": "fan",
+              "value": false
+            },
+            {
+              "id": "N7",
+              "power": false,
+              "target": "alarm",
+              "value": false
+            },
+            {
+              "id": "N8",
+              "power": true,
+              "target": "alarm",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tank",
+      "rows": [
+        {
+          "label": "20% system not started",
+          "inputs": {
+            "raw": 200
+          },
+          "expected": {
+            "run": false,
+            "pump": false,
+            "warning": false
+          },
+          "actual": {
+            "run": false,
+            "pump": false,
+            "warning": false
+          },
+          "pass": true,
+          "error": null,
+          "networkTrace": [
+            {
+              "id": "N1",
+              "power": true,
+              "target": "valid",
+              "value": true
+            },
+            {
+              "id": "N2",
+              "power": true,
+              "target": "level",
+              "value": 20
+            },
+            {
+              "id": "N3",
+              "power": false,
+              "target": "sensorFault",
+              "value": false
+            },
+            {
+              "id": "N4",
+              "power": false,
+              "target": "run",
+              "value": false
+            },
+            {
+              "id": "N5",
+              "power": false,
+              "target": "run",
+              "value": false
+            },
+            {
+              "id": "N6",
+              "power": false,
+              "target": "run",
+              "value": false
+            },
+            {
+              "id": "N7",
+              "power": false,
+              "target": "run",
+              "value": false
+            },
+            {
+              "id": "N8",
+              "power": false,
+              "target": "pump",
+              "value": false
+            },
+            {
+              "id": "N9",
+              "power": false,
+              "target": "pump",
+              "value": false
+            },
+            {
+              "id": "N10",
+              "power": true,
+              "target": "pump",
+              "value": false
+            },
+            {
+              "id": "N11",
+              "power": false,
+              "target": "warning",
+              "value": false
+            }
+          ]
+        },
+        {
+          "label": "20% START",
+          "inputs": {
+            "raw": 200,
+            "start": true
+          },
+          "expected": {
+            "run": true,
+            "pump": true
+          },
+          "actual": {
+            "run": true,
+            "pump": true
+          },
+          "pass": true,
+          "error": null,
+          "networkTrace": [
+            {
+              "id": "N1",
+              "power": true,
+              "target": "valid",
+              "value": true
+            },
+            {
+              "id": "N2",
+              "power": true,
+              "target": "level",
+              "value": 20
+            },
+            {
+              "id": "N3",
+              "power": false,
+              "target": "sensorFault",
+              "value": false
+            },
+            {
+              "id": "N4",
+              "power": true,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N5",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N6",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N7",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N8",
+              "power": true,
+              "target": "pump",
+              "value": true
+            },
+            {
+              "id": "N9",
+              "power": false,
+              "target": "pump",
+              "value": true
+            },
+            {
+              "id": "N10",
+              "power": false,
+              "target": "pump",
+              "value": true
+            },
+            {
+              "id": "N11",
+              "power": false,
+              "target": "warning",
+              "value": false
+            }
+          ]
+        },
+        {
+          "label": "30% keeps previous pump",
+          "inputs": {
+            "raw": 300
+          },
+          "expected": {
+            "run": true,
+            "pump": true
+          },
+          "actual": {
+            "run": true,
+            "pump": true
+          },
+          "pass": true,
+          "error": null,
+          "networkTrace": [
+            {
+              "id": "N1",
+              "power": true,
+              "target": "valid",
+              "value": true
+            },
+            {
+              "id": "N2",
+              "power": true,
+              "target": "level",
+              "value": 30
+            },
+            {
+              "id": "N3",
+              "power": false,
+              "target": "sensorFault",
+              "value": false
+            },
+            {
+              "id": "N4",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N5",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N6",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N7",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N8",
+              "power": false,
+              "target": "pump",
+              "value": true
+            },
+            {
+              "id": "N9",
+              "power": false,
+              "target": "pump",
+              "value": true
+            },
+            {
+              "id": "N10",
+              "power": false,
+              "target": "pump",
+              "value": true
+            },
+            {
+              "id": "N11",
+              "power": false,
+              "target": "warning",
+              "value": false
+            }
+          ]
+        },
+        {
+          "label": "50% hysteresis hold",
+          "inputs": {
+            "raw": 500
+          },
+          "expected": {
+            "run": true,
+            "pump": true
+          },
+          "actual": {
+            "run": true,
+            "pump": true
+          },
+          "pass": true,
+          "error": null,
+          "networkTrace": [
+            {
+              "id": "N1",
+              "power": true,
+              "target": "valid",
+              "value": true
+            },
+            {
+              "id": "N2",
+              "power": true,
+              "target": "level",
+              "value": 50
+            },
+            {
+              "id": "N3",
+              "power": false,
+              "target": "sensorFault",
+              "value": false
+            },
+            {
+              "id": "N4",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N5",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N6",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N7",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N8",
+              "power": false,
+              "target": "pump",
+              "value": true
+            },
+            {
+              "id": "N9",
+              "power": false,
+              "target": "pump",
+              "value": true
+            },
+            {
+              "id": "N10",
+              "power": false,
+              "target": "pump",
+              "value": true
+            },
+            {
+              "id": "N11",
+              "power": false,
+              "target": "warning",
+              "value": false
+            }
+          ]
+        },
+        {
+          "label": "80% exact pump stop",
+          "inputs": {
+            "raw": 800
+          },
+          "expected": {
+            "run": true,
+            "pump": false
+          },
+          "actual": {
+            "run": true,
+            "pump": false
+          },
+          "pass": true,
+          "error": null,
+          "networkTrace": [
+            {
+              "id": "N1",
+              "power": true,
+              "target": "valid",
+              "value": true
+            },
+            {
+              "id": "N2",
+              "power": true,
+              "target": "level",
+              "value": 80
+            },
+            {
+              "id": "N3",
+              "power": false,
+              "target": "sensorFault",
+              "value": false
+            },
+            {
+              "id": "N4",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N5",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N6",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N7",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N8",
+              "power": false,
+              "target": "pump",
+              "value": true
+            },
+            {
+              "id": "N9",
+              "power": true,
+              "target": "pump",
+              "value": false
+            },
+            {
+              "id": "N10",
+              "power": false,
+              "target": "pump",
+              "value": false
+            },
+            {
+              "id": "N11",
+              "power": false,
+              "target": "warning",
+              "value": false
+            }
+          ]
+        },
+        {
+          "label": "90% exact warning",
+          "inputs": {
+            "raw": 900
+          },
+          "expected": {
+            "run": true,
+            "pump": false,
+            "warning": true
+          },
+          "actual": {
+            "run": true,
+            "pump": false,
+            "warning": true
+          },
+          "pass": true,
+          "error": null,
+          "networkTrace": [
+            {
+              "id": "N1",
+              "power": true,
+              "target": "valid",
+              "value": true
+            },
+            {
+              "id": "N2",
+              "power": true,
+              "target": "level",
+              "value": 90
+            },
+            {
+              "id": "N3",
+              "power": false,
+              "target": "sensorFault",
+              "value": false
+            },
+            {
+              "id": "N4",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N5",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N6",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N7",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N8",
+              "power": false,
+              "target": "pump",
+              "value": false
+            },
+            {
+              "id": "N9",
+              "power": true,
+              "target": "pump",
+              "value": false
+            },
+            {
+              "id": "N10",
+              "power": false,
+              "target": "pump",
+              "value": false
+            },
+            {
+              "id": "N11",
+              "power": true,
+              "target": "warning",
+              "value": true
+            }
+          ]
+        },
+        {
+          "label": "70% remains off",
+          "inputs": {
+            "raw": 700
+          },
+          "expected": {
+            "run": true,
+            "pump": false,
+            "warning": false
+          },
+          "actual": {
+            "run": true,
+            "pump": false,
+            "warning": false
+          },
+          "pass": true,
+          "error": null,
+          "networkTrace": [
+            {
+              "id": "N1",
+              "power": true,
+              "target": "valid",
+              "value": true
+            },
+            {
+              "id": "N2",
+              "power": true,
+              "target": "level",
+              "value": 70
+            },
+            {
+              "id": "N3",
+              "power": false,
+              "target": "sensorFault",
+              "value": false
+            },
+            {
+              "id": "N4",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N5",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N6",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N7",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N8",
+              "power": false,
+              "target": "pump",
+              "value": false
+            },
+            {
+              "id": "N9",
+              "power": false,
+              "target": "pump",
+              "value": false
+            },
+            {
+              "id": "N10",
+              "power": false,
+              "target": "pump",
+              "value": false
+            },
+            {
+              "id": "N11",
+              "power": false,
+              "target": "warning",
+              "value": false
+            }
+          ]
+        },
+        {
+          "label": "29.9% starts pump again",
+          "inputs": {
+            "raw": 299
+          },
+          "expected": {
+            "run": true,
+            "pump": true
+          },
+          "actual": {
+            "run": true,
+            "pump": true
+          },
+          "pass": true,
+          "error": null,
+          "networkTrace": [
+            {
+              "id": "N1",
+              "power": true,
+              "target": "valid",
+              "value": true
+            },
+            {
+              "id": "N2",
+              "power": true,
+              "target": "level",
+              "value": 29.9
+            },
+            {
+              "id": "N3",
+              "power": false,
+              "target": "sensorFault",
+              "value": false
+            },
+            {
+              "id": "N4",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N5",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N6",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N7",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N8",
+              "power": true,
+              "target": "pump",
+              "value": true
+            },
+            {
+              "id": "N9",
+              "power": false,
+              "target": "pump",
+              "value": true
+            },
+            {
+              "id": "N10",
+              "power": false,
+              "target": "pump",
+              "value": true
+            },
+            {
+              "id": "N11",
+              "power": false,
+              "target": "warning",
+              "value": false
+            }
+          ]
+        },
+        {
+          "label": "STOP overrides START",
+          "inputs": {
+            "raw": 200,
+            "stop": true,
+            "start": true
+          },
+          "expected": {
+            "run": false,
+            "pump": false
+          },
+          "actual": {
+            "run": false,
+            "pump": false
+          },
+          "pass": true,
+          "error": null,
+          "networkTrace": [
+            {
+              "id": "N1",
+              "power": true,
+              "target": "valid",
+              "value": true
+            },
+            {
+              "id": "N2",
+              "power": true,
+              "target": "level",
+              "value": 20
+            },
+            {
+              "id": "N3",
+              "power": false,
+              "target": "sensorFault",
+              "value": false
+            },
+            {
+              "id": "N4",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N5",
+              "power": true,
+              "target": "run",
+              "value": false
+            },
+            {
+              "id": "N6",
+              "power": false,
+              "target": "run",
+              "value": false
+            },
+            {
+              "id": "N7",
+              "power": false,
+              "target": "run",
+              "value": false
+            },
+            {
+              "id": "N8",
+              "power": false,
+              "target": "pump",
+              "value": true
+            },
+            {
+              "id": "N9",
+              "power": false,
+              "target": "pump",
+              "value": true
+            },
+            {
+              "id": "N10",
+              "power": true,
+              "target": "pump",
+              "value": false
+            },
+            {
+              "id": "N11",
+              "power": false,
+              "target": "warning",
+              "value": false
+            }
+          ]
+        },
+        {
+          "label": "Restart on low level",
+          "inputs": {
+            "raw": 100,
+            "start": true
+          },
+          "expected": {
+            "run": true,
+            "pump": true
+          },
+          "actual": {
+            "run": true,
+            "pump": true
+          },
+          "pass": true,
+          "error": null,
+          "networkTrace": [
+            {
+              "id": "N1",
+              "power": true,
+              "target": "valid",
+              "value": true
+            },
+            {
+              "id": "N2",
+              "power": true,
+              "target": "level",
+              "value": 10
+            },
+            {
+              "id": "N3",
+              "power": false,
+              "target": "sensorFault",
+              "value": false
+            },
+            {
+              "id": "N4",
+              "power": true,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N5",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N6",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N7",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N8",
+              "power": true,
+              "target": "pump",
+              "value": true
+            },
+            {
+              "id": "N9",
+              "power": false,
+              "target": "pump",
+              "value": true
+            },
+            {
+              "id": "N10",
+              "power": false,
+              "target": "pump",
+              "value": true
+            },
+            {
+              "id": "N11",
+              "power": false,
+              "target": "warning",
+              "value": false
+            }
+          ]
+        },
+        {
+          "label": "RESET clears run and pump",
+          "inputs": {
+            "raw": 100,
+            "reset": true
+          },
+          "expected": {
+            "run": false,
+            "pump": false
+          },
+          "actual": {
+            "run": false,
+            "pump": false
+          },
+          "pass": true,
+          "error": null,
+          "networkTrace": [
+            {
+              "id": "N1",
+              "power": true,
+              "target": "valid",
+              "value": true
+            },
+            {
+              "id": "N2",
+              "power": true,
+              "target": "level",
+              "value": 10
+            },
+            {
+              "id": "N3",
+              "power": false,
+              "target": "sensorFault",
+              "value": false
+            },
+            {
+              "id": "N4",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N5",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N6",
+              "power": true,
+              "target": "run",
+              "value": false
+            },
+            {
+              "id": "N7",
+              "power": false,
+              "target": "run",
+              "value": false
+            },
+            {
+              "id": "N8",
+              "power": false,
+              "target": "pump",
+              "value": true
+            },
+            {
+              "id": "N9",
+              "power": false,
+              "target": "pump",
+              "value": true
+            },
+            {
+              "id": "N10",
+              "power": true,
+              "target": "pump",
+              "value": false
+            },
+            {
+              "id": "N11",
+              "power": false,
+              "target": "warning",
+              "value": false
+            }
+          ]
+        },
+        {
+          "label": "Invalid input blocks start",
+          "inputs": {
+            "raw": 1001,
+            "start": true
+          },
+          "expected": {
+            "run": false,
+            "pump": false,
+            "sensorFault": true
+          },
+          "actual": {
+            "run": false,
+            "pump": false,
+            "sensorFault": true
+          },
+          "pass": true,
+          "error": null,
+          "networkTrace": [
+            {
+              "id": "N1",
+              "power": false,
+              "target": "valid",
+              "value": false
+            },
+            {
+              "id": "N2",
+              "power": false,
+              "target": "level",
+              "value": null
+            },
+            {
+              "id": "N3",
+              "power": true,
+              "target": "sensorFault",
+              "value": true
+            },
+            {
+              "id": "N4",
+              "power": false,
+              "target": "run",
+              "value": false
+            },
+            {
+              "id": "N5",
+              "power": false,
+              "target": "run",
+              "value": false
+            },
+            {
+              "id": "N6",
+              "power": false,
+              "target": "run",
+              "value": false
+            },
+            {
+              "id": "N7",
+              "power": true,
+              "target": "run",
+              "value": false
+            },
+            {
+              "id": "N8",
+              "power": false,
+              "target": "pump",
+              "value": false
+            },
+            {
+              "id": "N9",
+              "power": false,
+              "target": "pump",
+              "value": false
+            },
+            {
+              "id": "N10",
+              "power": true,
+              "target": "pump",
+              "value": false
+            },
+            {
+              "id": "N11",
+              "power": false,
+              "target": "warning",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pressure",
+      "rows": [
+        {
+          "label": "1 bar START and low warning",
+          "inputs": {
+            "raw": 100,
+            "start": true
+          },
+          "expected": {
+            "pressure": 1,
+            "current": 5.6,
+            "run": true,
+            "lowWarning": true,
+            "highAlarm": false,
+            "compressor": true
+          },
+          "actual": {
+            "pressure": 1,
+            "current": 5.6,
+            "run": true,
+            "lowWarning": true,
+            "highAlarm": false,
+            "compressor": true
+          },
+          "pass": true,
+          "error": null,
+          "networkTrace": [
+            {
+              "id": "N1",
+              "power": true,
+              "target": "valid",
+              "value": true
+            },
+            {
+              "id": "N2",
+              "power": true,
+              "target": "current",
+              "value": 5.6
+            },
+            {
+              "id": "N3",
+              "power": true,
+              "target": "pressure",
+              "value": 1
+            },
+            {
+              "id": "N4",
+              "power": false,
+              "target": "sensorFault",
+              "value": false
+            },
+            {
+              "id": "N5",
+              "power": false,
+              "target": "highAlarm",
+              "value": false
+            },
+            {
+              "id": "N6",
+              "power": true,
+              "target": "highAlarm",
+              "value": false
+            },
+            {
+              "id": "N7",
+              "power": true,
+              "target": "lowWarning",
+              "value": true
+            },
+            {
+              "id": "N8",
+              "power": false,
+              "target": "lowWarning",
+              "value": true
+            },
+            {
+              "id": "N9",
+              "power": false,
+              "target": "lowWarning",
+              "value": true
+            },
+            {
+              "id": "N10",
+              "power": true,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N11",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N12",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N13",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N14",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N15",
+              "power": true,
+              "target": "compressor",
+              "value": true
+            }
+          ]
+        },
+        {
+          "label": "2.5 bar low warning clear",
+          "inputs": {
+            "raw": 250
+          },
+          "expected": {
+            "pressure": 2.5,
+            "lowWarning": false,
+            "compressor": true
+          },
+          "actual": {
+            "pressure": 2.5,
+            "lowWarning": false,
+            "compressor": true
+          },
+          "pass": true,
+          "error": null,
+          "networkTrace": [
+            {
+              "id": "N1",
+              "power": true,
+              "target": "valid",
+              "value": true
+            },
+            {
+              "id": "N2",
+              "power": true,
+              "target": "current",
+              "value": 8
+            },
+            {
+              "id": "N3",
+              "power": true,
+              "target": "pressure",
+              "value": 2.5
+            },
+            {
+              "id": "N4",
+              "power": false,
+              "target": "sensorFault",
+              "value": false
+            },
+            {
+              "id": "N5",
+              "power": false,
+              "target": "highAlarm",
+              "value": false
+            },
+            {
+              "id": "N6",
+              "power": true,
+              "target": "highAlarm",
+              "value": false
+            },
+            {
+              "id": "N7",
+              "power": false,
+              "target": "lowWarning",
+              "value": true
+            },
+            {
+              "id": "N8",
+              "power": true,
+              "target": "lowWarning",
+              "value": false
+            },
+            {
+              "id": "N9",
+              "power": false,
+              "target": "lowWarning",
+              "value": false
+            },
+            {
+              "id": "N10",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N11",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N12",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N13",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N14",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N15",
+              "power": true,
+              "target": "compressor",
+              "value": true
+            }
+          ]
+        },
+        {
+          "label": "5 bar nominal",
+          "inputs": {
+            "raw": 500
+          },
+          "expected": {
+            "pressure": 5,
+            "current": 12,
+            "compressor": true
+          },
+          "actual": {
+            "pressure": 5,
+            "current": 12,
+            "compressor": true
+          },
+          "pass": true,
+          "error": null,
+          "networkTrace": [
+            {
+              "id": "N1",
+              "power": true,
+              "target": "valid",
+              "value": true
+            },
+            {
+              "id": "N2",
+              "power": true,
+              "target": "current",
+              "value": 12
+            },
+            {
+              "id": "N3",
+              "power": true,
+              "target": "pressure",
+              "value": 5
+            },
+            {
+              "id": "N4",
+              "power": false,
+              "target": "sensorFault",
+              "value": false
+            },
+            {
+              "id": "N5",
+              "power": false,
+              "target": "highAlarm",
+              "value": false
+            },
+            {
+              "id": "N6",
+              "power": true,
+              "target": "highAlarm",
+              "value": false
+            },
+            {
+              "id": "N7",
+              "power": false,
+              "target": "lowWarning",
+              "value": false
+            },
+            {
+              "id": "N8",
+              "power": true,
+              "target": "lowWarning",
+              "value": false
+            },
+            {
+              "id": "N9",
+              "power": false,
+              "target": "lowWarning",
+              "value": false
+            },
+            {
+              "id": "N10",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N11",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N12",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N13",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N14",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N15",
+              "power": true,
+              "target": "compressor",
+              "value": true
+            }
+          ]
+        },
+        {
+          "label": "8 bar exact high trip",
+          "inputs": {
+            "raw": 800
+          },
+          "expected": {
+            "pressure": 8,
+            "highAlarm": true,
+            "run": false,
+            "compressor": false
+          },
+          "actual": {
+            "pressure": 8,
+            "highAlarm": true,
+            "run": false,
+            "compressor": false
+          },
+          "pass": true,
+          "error": null,
+          "networkTrace": [
+            {
+              "id": "N1",
+              "power": true,
+              "target": "valid",
+              "value": true
+            },
+            {
+              "id": "N2",
+              "power": true,
+              "target": "current",
+              "value": 16.8
+            },
+            {
+              "id": "N3",
+              "power": true,
+              "target": "pressure",
+              "value": 8
+            },
+            {
+              "id": "N4",
+              "power": false,
+              "target": "sensorFault",
+              "value": false
+            },
+            {
+              "id": "N5",
+              "power": true,
+              "target": "highAlarm",
+              "value": true
+            },
+            {
+              "id": "N6",
+              "power": false,
+              "target": "highAlarm",
+              "value": true
+            },
+            {
+              "id": "N7",
+              "power": false,
+              "target": "lowWarning",
+              "value": false
+            },
+            {
+              "id": "N8",
+              "power": true,
+              "target": "lowWarning",
+              "value": false
+            },
+            {
+              "id": "N9",
+              "power": false,
+              "target": "lowWarning",
+              "value": false
+            },
+            {
+              "id": "N10",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N11",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N12",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N13",
+              "power": true,
+              "target": "run",
+              "value": false
+            },
+            {
+              "id": "N14",
+              "power": false,
+              "target": "run",
+              "value": false
+            },
+            {
+              "id": "N15",
+              "power": false,
+              "target": "compressor",
+              "value": false
+            }
+          ]
+        },
+        {
+          "label": "7 bar holds alarm/START blocked",
+          "inputs": {
+            "raw": 700,
+            "start": true
+          },
+          "expected": {
+            "pressure": 7,
+            "highAlarm": true,
+            "compressor": false
+          },
+          "actual": {
+            "pressure": 7,
+            "highAlarm": true,
+            "compressor": false
+          },
+          "pass": true,
+          "error": null,
+          "networkTrace": [
+            {
+              "id": "N1",
+              "power": true,
+              "target": "valid",
+              "value": true
+            },
+            {
+              "id": "N2",
+              "power": true,
+              "target": "current",
+              "value": 15.2
+            },
+            {
+              "id": "N3",
+              "power": true,
+              "target": "pressure",
+              "value": 7
+            },
+            {
+              "id": "N4",
+              "power": false,
+              "target": "sensorFault",
+              "value": false
+            },
+            {
+              "id": "N5",
+              "power": false,
+              "target": "highAlarm",
+              "value": true
+            },
+            {
+              "id": "N6",
+              "power": false,
+              "target": "highAlarm",
+              "value": true
+            },
+            {
+              "id": "N7",
+              "power": false,
+              "target": "lowWarning",
+              "value": false
+            },
+            {
+              "id": "N8",
+              "power": true,
+              "target": "lowWarning",
+              "value": false
+            },
+            {
+              "id": "N9",
+              "power": false,
+              "target": "lowWarning",
+              "value": false
+            },
+            {
+              "id": "N10",
+              "power": false,
+              "target": "run",
+              "value": false
+            },
+            {
+              "id": "N11",
+              "power": false,
+              "target": "run",
+              "value": false
+            },
+            {
+              "id": "N12",
+              "power": false,
+              "target": "run",
+              "value": false
+            },
+            {
+              "id": "N13",
+              "power": true,
+              "target": "run",
+              "value": false
+            },
+            {
+              "id": "N14",
+              "power": false,
+              "target": "run",
+              "value": false
+            },
+            {
+              "id": "N15",
+              "power": false,
+              "target": "compressor",
+              "value": false
+            }
+          ]
+        },
+        {
+          "label": "6.99 bar safe reset, no auto restart",
+          "inputs": {
+            "raw": 699
+          },
+          "expected": {
+            "pressure": 6.99,
+            "highAlarm": false,
+            "run": false,
+            "compressor": false
+          },
+          "actual": {
+            "pressure": 6.99,
+            "highAlarm": false,
+            "run": false,
+            "compressor": false
+          },
+          "pass": true,
+          "error": null,
+          "networkTrace": [
+            {
+              "id": "N1",
+              "power": true,
+              "target": "valid",
+              "value": true
+            },
+            {
+              "id": "N2",
+              "power": true,
+              "target": "current",
+              "value": 15.184
+            },
+            {
+              "id": "N3",
+              "power": true,
+              "target": "pressure",
+              "value": 6.99
+            },
+            {
+              "id": "N4",
+              "power": false,
+              "target": "sensorFault",
+              "value": false
+            },
+            {
+              "id": "N5",
+              "power": false,
+              "target": "highAlarm",
+              "value": true
+            },
+            {
+              "id": "N6",
+              "power": true,
+              "target": "highAlarm",
+              "value": false
+            },
+            {
+              "id": "N7",
+              "power": false,
+              "target": "lowWarning",
+              "value": false
+            },
+            {
+              "id": "N8",
+              "power": true,
+              "target": "lowWarning",
+              "value": false
+            },
+            {
+              "id": "N9",
+              "power": false,
+              "target": "lowWarning",
+              "value": false
+            },
+            {
+              "id": "N10",
+              "power": false,
+              "target": "run",
+              "value": false
+            },
+            {
+              "id": "N11",
+              "power": false,
+              "target": "run",
+              "value": false
+            },
+            {
+              "id": "N12",
+              "power": false,
+              "target": "run",
+              "value": false
+            },
+            {
+              "id": "N13",
+              "power": false,
+              "target": "run",
+              "value": false
+            },
+            {
+              "id": "N14",
+              "power": false,
+              "target": "run",
+              "value": false
+            },
+            {
+              "id": "N15",
+              "power": false,
+              "target": "compressor",
+              "value": false
+            }
+          ]
+        },
+        {
+          "label": "Explicit restart",
+          "inputs": {
+            "raw": 500,
+            "start": true
+          },
+          "expected": {
+            "run": true,
+            "compressor": true
+          },
+          "actual": {
+            "run": true,
+            "compressor": true
+          },
+          "pass": true,
+          "error": null,
+          "networkTrace": [
+            {
+              "id": "N1",
+              "power": true,
+              "target": "valid",
+              "value": true
+            },
+            {
+              "id": "N2",
+              "power": true,
+              "target": "current",
+              "value": 12
+            },
+            {
+              "id": "N3",
+              "power": true,
+              "target": "pressure",
+              "value": 5
+            },
+            {
+              "id": "N4",
+              "power": false,
+              "target": "sensorFault",
+              "value": false
+            },
+            {
+              "id": "N5",
+              "power": false,
+              "target": "highAlarm",
+              "value": false
+            },
+            {
+              "id": "N6",
+              "power": true,
+              "target": "highAlarm",
+              "value": false
+            },
+            {
+              "id": "N7",
+              "power": false,
+              "target": "lowWarning",
+              "value": false
+            },
+            {
+              "id": "N8",
+              "power": true,
+              "target": "lowWarning",
+              "value": false
+            },
+            {
+              "id": "N9",
+              "power": false,
+              "target": "lowWarning",
+              "value": false
+            },
+            {
+              "id": "N10",
+              "power": true,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N11",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N12",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N13",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N14",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N15",
+              "power": true,
+              "target": "compressor",
+              "value": true
+            }
+          ]
+        },
+        {
+          "label": "Invalid signal fault",
+          "inputs": {
+            "raw": 1001
+          },
+          "expected": {
+            "pressure": null,
+            "current": null,
+            "sensorFault": true,
+            "run": false,
+            "compressor": false
+          },
+          "actual": {
+            "pressure": null,
+            "current": null,
+            "sensorFault": true,
+            "run": false,
+            "compressor": false
+          },
+          "pass": true,
+          "error": null,
+          "networkTrace": [
+            {
+              "id": "N1",
+              "power": false,
+              "target": "valid",
+              "value": false
+            },
+            {
+              "id": "N2",
+              "power": false,
+              "target": "current",
+              "value": null
+            },
+            {
+              "id": "N3",
+              "power": false,
+              "target": "pressure",
+              "value": null
+            },
+            {
+              "id": "N4",
+              "power": true,
+              "target": "sensorFault",
+              "value": true
+            },
+            {
+              "id": "N5",
+              "power": false,
+              "target": "highAlarm",
+              "value": false
+            },
+            {
+              "id": "N6",
+              "power": false,
+              "target": "highAlarm",
+              "value": false
+            },
+            {
+              "id": "N7",
+              "power": false,
+              "target": "lowWarning",
+              "value": false
+            },
+            {
+              "id": "N8",
+              "power": false,
+              "target": "lowWarning",
+              "value": false
+            },
+            {
+              "id": "N9",
+              "power": true,
+              "target": "lowWarning",
+              "value": false
+            },
+            {
+              "id": "N10",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N11",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N12",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N13",
+              "power": false,
+              "target": "run",
+              "value": true
+            },
+            {
+              "id": "N14",
+              "power": true,
+              "target": "run",
+              "value": false
+            },
+            {
+              "id": "N15",
+              "power": false,
+              "target": "compressor",
+              "value": false
+            }
+          ]
+        },
+        {
+          "label": "Valid recovery no auto restart",
+          "inputs": {
+            "raw": 500
+          },
+          "expected": {
+            "sensorFault": false,
+            "run": false,
+            "compressor": false
+          },
+          "actual": {
+            "sensorFault": false,
+            "run": false,
+            "compressor": false
+          },
+          "pass": true,
+          "error": null,
+          "networkTrace": [
+            {
+              "id": "N1",
+              "power": true,
+              "target": "valid",
+              "value": true
+            },
+            {
+              "id": "N2",
+              "power": true,
+              "target": "current",
+              "value": 12
+            },
+            {
+              "id": "N3",
+              "power": true,
+              "target": "pressure",
+              "value": 5
+            },
+            {
+              "id": "N4",
+              "power": false,
+              "target": "sensorFault",
+              "value": false
+            },
+            {
+              "id": "N5",
+              "power": false,
+              "target": "highAlarm",
+              "value": false
+            },
+            {
+              "id": "N6",
+              "power": true,
+              "target": "highAlarm",
+              "value": false
+            },
+            {
+              "id": "N7",
+              "power": false,
+              "target": "lowWarning",
+              "value": false
+            },
+            {
+              "id": "N8",
+              "power": true,
+              "target": "lowWarning",
+              "value": false
+            },
+            {
+              "id": "N9",
+              "power": false,
+              "target": "lowWarning",
+              "value": false
+            },
+            {
+              "id": "N10",
+              "power": false,
+              "target": "run",
+              "value": false
+            },
+            {
+              "id": "N11",
+              "power": false,
+              "target": "run",
+              "value": false
+            },
+            {
+              "id": "N12",
+              "power": false,
+              "target": "run",
+              "value": false
+            },
+            {
+              "id": "N13",
+              "power": false,
+              "target": "run",
+              "value": false
+            },
+            {
+              "id": "N14",
+              "power": false,
+              "target": "run",
+              "value": false
+            },
+            {
+              "id": "N15",
+              "power": false,
+              "target": "compressor",
+              "value": false
+            }
+          ]
+        },
+        {
+          "label": "STOP priority",
+          "inputs": {
+            "raw": 500,
+            "start": true,
+            "stop": true
+          },
+          "expected": {
+            "run": false,
+            "compressor": false
+          },
+          "actual": {
+            "run": false,
+            "compressor": false
+          },
+          "pass": true,
+          "error": null,
+          "networkTrace": [
+            {
+              "id": "N1",
+              "power": true,
+              "target": "valid",
+              "value": true
+            },
+            {
+              "id": "N2",
+              "power": true,
+              "target": "current",
+              "value": 12
+            },
+            {
+              "id": "N3",
+              "power": true,
+              "target": "pressure",
+              "value": 5
+            },
+            {
+              "id": "N4",
+              "power": false,
+              "target": "sensorFault",
+              "value": false
+            },
+            {
+              "id": "N5",
+              "power": false,
+              "target": "highAlarm",
+              "value": false
+            },
+            {
+              "id": "N6",
+              "power": true,
+              "target": "highAlarm",
+              "value": false
+            },
+            {
+              "id": "N7",
+              "power": false,
+              "target": "lowWarning",
+              "value": false
+            },
+            {
+              "id": "N8",
+              "power": true,
+              "target": "lowWarning",
+              "value": false
+            },
+            {
+              "id": "N9",
+              "power": false,
+              "target": "lowWarning",
+              "value": false
+            },
+            {
+              "id": "N10",
+              "power": false,
+              "target": "run",
+              "value": false
+            },
+            {
+              "id": "N11",
+              "power": true,
+              "target": "run",
+              "value": false
+            },
+            {
+              "id": "N12",
+              "power": false,
+              "target": "run",
+              "value": false
+            },
+            {
+              "id": "N13",
+              "power": false,
+              "target": "run",
+              "value": false
+            },
+            {
+              "id": "N14",
+              "power": false,
+              "target": "run",
+              "value": false
+            },
+            {
+              "id": "N15",
+              "power": false,
+              "target": "compressor",
+              "value": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "passed": 39,
+  "failed": 0
+}

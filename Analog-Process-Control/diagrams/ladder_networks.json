@@ -1,0 +1,711 @@
+{
+  "scaling": {
+    "title": "Analog temperature scaling",
+    "initial": {
+      "temperature": 0,
+      "valid": false,
+      "sensorFault": false
+    },
+    "inputs": {
+      "raw": 0
+    },
+    "networks": [
+      {
+        "id": "N1",
+        "label": "Validate analog count",
+        "when": [
+          {
+            "tag": "raw",
+            "op": "ge",
+            "val": 0
+          },
+          {
+            "tag": "raw",
+            "op": "le",
+            "val": 1000
+          }
+        ],
+        "action": "COIL",
+        "target": "valid"
+      },
+      {
+        "id": "N2",
+        "label": "Scale temperature",
+        "when": [
+          {
+            "tag": "valid",
+            "op": "eq",
+            "val": true
+          }
+        ],
+        "action": "SCALE",
+        "target": "temperature",
+        "value": {
+          "tag": "raw",
+          "inMin": 0,
+          "inMax": 1000,
+          "outMin": 0,
+          "outMax": 100
+        }
+      },
+      {
+        "id": "N3",
+        "label": "Sensor fault",
+        "when": [
+          {
+            "tag": "valid",
+            "op": "eq",
+            "val": false
+          }
+        ],
+        "action": "COIL",
+        "target": "sensorFault"
+      }
+    ]
+  },
+  "cooling": {
+    "title": "Temperature control with hysteresis",
+    "initial": {
+      "temperature": 0,
+      "valid": false,
+      "sensorFault": false,
+      "fan": false,
+      "alarm": false
+    },
+    "inputs": {
+      "raw": 0
+    },
+    "networks": [
+      {
+        "id": "N1",
+        "label": "Validate analog count",
+        "when": [
+          {
+            "tag": "raw",
+            "op": "ge",
+            "val": 0
+          },
+          {
+            "tag": "raw",
+            "op": "le",
+            "val": 1000
+          }
+        ],
+        "action": "COIL",
+        "target": "valid"
+      },
+      {
+        "id": "N2",
+        "label": "Scale temperature",
+        "when": [
+          {
+            "tag": "valid",
+            "op": "eq",
+            "val": true
+          }
+        ],
+        "action": "SCALE",
+        "target": "temperature",
+        "value": {
+          "tag": "raw",
+          "inMin": 0,
+          "inMax": 1000,
+          "outMin": 0,
+          "outMax": 100
+        }
+      },
+      {
+        "id": "N3",
+        "label": "Sensor fault",
+        "when": [
+          {
+            "tag": "valid",
+            "op": "eq",
+            "val": false
+          }
+        ],
+        "action": "COIL",
+        "target": "sensorFault"
+      },
+      {
+        "id": "N4",
+        "label": "Fan high threshold",
+        "when": [
+          {
+            "tag": "valid",
+            "op": "eq",
+            "val": true
+          },
+          {
+            "tag": "temperature",
+            "op": "ge",
+            "val": 35
+          }
+        ],
+        "action": "SET",
+        "target": "fan"
+      },
+      {
+        "id": "N5",
+        "label": "Fan low threshold",
+        "when": [
+          {
+            "tag": "valid",
+            "op": "eq",
+            "val": true
+          },
+          {
+            "tag": "temperature",
+            "op": "lt",
+            "val": 30
+          }
+        ],
+        "action": "RESET",
+        "target": "fan"
+      },
+      {
+        "id": "N6",
+        "label": "Fan inhibit on fault",
+        "when": [
+          {
+            "tag": "sensorFault",
+            "op": "eq",
+            "val": true
+          }
+        ],
+        "action": "RESET",
+        "target": "fan"
+      },
+      {
+        "id": "N7",
+        "label": "High-temperature alarm",
+        "when": [
+          {
+            "tag": "valid",
+            "op": "eq",
+            "val": true
+          },
+          {
+            "tag": "temperature",
+            "op": "ge",
+            "val": 45
+          }
+        ],
+        "action": "SET",
+        "target": "alarm"
+      },
+      {
+        "id": "N8",
+        "label": "Safe alarm reset",
+        "when": [
+          {
+            "tag": "valid",
+            "op": "eq",
+            "val": true
+          },
+          {
+            "tag": "temperature",
+            "op": "lt",
+            "val": 40
+          }
+        ],
+        "action": "RESET",
+        "target": "alarm"
+      }
+    ]
+  },
+  "tank": {
+    "title": "Automatic water tank level control",
+    "initial": {
+      "level": 0,
+      "valid": false,
+      "sensorFault": false,
+      "run": false,
+      "pump": false,
+      "warning": false
+    },
+    "inputs": {
+      "raw": 0,
+      "start": false,
+      "stop": false,
+      "reset": false
+    },
+    "networks": [
+      {
+        "id": "N1",
+        "label": "Validate analog count",
+        "when": [
+          {
+            "tag": "raw",
+            "op": "ge",
+            "val": 0
+          },
+          {
+            "tag": "raw",
+            "op": "le",
+            "val": 1000
+          }
+        ],
+        "action": "COIL",
+        "target": "valid"
+      },
+      {
+        "id": "N2",
+        "label": "Scale level",
+        "when": [
+          {
+            "tag": "valid",
+            "op": "eq",
+            "val": true
+          }
+        ],
+        "action": "SCALE",
+        "target": "level",
+        "value": {
+          "tag": "raw",
+          "inMin": 0,
+          "inMax": 1000,
+          "outMin": 0,
+          "outMax": 100
+        }
+      },
+      {
+        "id": "N3",
+        "label": "Sensor fault",
+        "when": [
+          {
+            "tag": "valid",
+            "op": "eq",
+            "val": false
+          }
+        ],
+        "action": "COIL",
+        "target": "sensorFault"
+      },
+      {
+        "id": "N4",
+        "label": "START permissive",
+        "when": [
+          {
+            "tag": "start",
+            "op": "eq",
+            "val": true
+          },
+          {
+            "tag": "stop",
+            "op": "eq",
+            "val": false
+          },
+          {
+            "tag": "reset",
+            "op": "eq",
+            "val": false
+          },
+          {
+            "tag": "valid",
+            "op": "eq",
+            "val": true
+          }
+        ],
+        "action": "SET",
+        "target": "run"
+      },
+      {
+        "id": "N5",
+        "label": "STOP priority",
+        "when": [
+          {
+            "tag": "stop",
+            "op": "eq",
+            "val": true
+          }
+        ],
+        "action": "RESET",
+        "target": "run"
+      },
+      {
+        "id": "N6",
+        "label": "RESET priority",
+        "when": [
+          {
+            "tag": "reset",
+            "op": "eq",
+            "val": true
+          }
+        ],
+        "action": "RESET",
+        "target": "run"
+      },
+      {
+        "id": "N7",
+        "label": "Sensor-fault priority",
+        "when": [
+          {
+            "tag": "sensorFault",
+            "op": "eq",
+            "val": true
+          }
+        ],
+        "action": "RESET",
+        "target": "run"
+      },
+      {
+        "id": "N8",
+        "label": "Low level requests pump",
+        "when": [
+          {
+            "tag": "run",
+            "op": "eq",
+            "val": true
+          },
+          {
+            "tag": "valid",
+            "op": "eq",
+            "val": true
+          },
+          {
+            "tag": "level",
+            "op": "lt",
+            "val": 30
+          }
+        ],
+        "action": "SET",
+        "target": "pump"
+      },
+      {
+        "id": "N9",
+        "label": "High level stops pump",
+        "when": [
+          {
+            "tag": "valid",
+            "op": "eq",
+            "val": true
+          },
+          {
+            "tag": "level",
+            "op": "ge",
+            "val": 80
+          }
+        ],
+        "action": "RESET",
+        "target": "pump"
+      },
+      {
+        "id": "N10",
+        "label": "Run permissive loss",
+        "when": [
+          {
+            "tag": "run",
+            "op": "eq",
+            "val": false
+          }
+        ],
+        "action": "RESET",
+        "target": "pump"
+      },
+      {
+        "id": "N11",
+        "label": "High-level warning",
+        "when": [
+          {
+            "tag": "valid",
+            "op": "eq",
+            "val": true
+          },
+          {
+            "tag": "level",
+            "op": "ge",
+            "val": 90
+          }
+        ],
+        "action": "COIL",
+        "target": "warning"
+      }
+    ]
+  },
+  "pressure": {
+    "title": "Pressure monitoring and alarm mini-project",
+    "initial": {
+      "pressure": 0,
+      "current": 4,
+      "valid": false,
+      "sensorFault": false,
+      "run": false,
+      "highAlarm": false,
+      "lowWarning": false,
+      "compressor": false
+    },
+    "inputs": {
+      "raw": 0,
+      "start": false,
+      "stop": false,
+      "reset": false
+    },
+    "networks": [
+      {
+        "id": "N1",
+        "label": "Validate transmitter count",
+        "when": [
+          {
+            "tag": "raw",
+            "op": "ge",
+            "val": 0
+          },
+          {
+            "tag": "raw",
+            "op": "le",
+            "val": 1000
+          }
+        ],
+        "action": "COIL",
+        "target": "valid"
+      },
+      {
+        "id": "N2",
+        "label": "Convert count to current",
+        "when": [
+          {
+            "tag": "valid",
+            "op": "eq",
+            "val": true
+          }
+        ],
+        "action": "SCALE",
+        "target": "current",
+        "value": {
+          "tag": "raw",
+          "inMin": 0,
+          "inMax": 1000,
+          "outMin": 4,
+          "outMax": 20
+        }
+      },
+      {
+        "id": "N3",
+        "label": "Convert to pressure",
+        "when": [
+          {
+            "tag": "valid",
+            "op": "eq",
+            "val": true
+          }
+        ],
+        "action": "SCALE",
+        "target": "pressure",
+        "value": {
+          "tag": "current",
+          "inMin": 4,
+          "inMax": 20,
+          "outMin": 0,
+          "outMax": 10
+        }
+      },
+      {
+        "id": "N4",
+        "label": "Transmitter fault",
+        "when": [
+          {
+            "tag": "valid",
+            "op": "eq",
+            "val": false
+          }
+        ],
+        "action": "COIL",
+        "target": "sensorFault"
+      },
+      {
+        "id": "N5",
+        "label": "High-pressure alarm",
+        "when": [
+          {
+            "tag": "valid",
+            "op": "eq",
+            "val": true
+          },
+          {
+            "tag": "pressure",
+            "op": "ge",
+            "val": 8
+          }
+        ],
+        "action": "SET",
+        "target": "highAlarm"
+      },
+      {
+        "id": "N6",
+        "label": "Safe high alarm reset",
+        "when": [
+          {
+            "tag": "valid",
+            "op": "eq",
+            "val": true
+          },
+          {
+            "tag": "pressure",
+            "op": "lt",
+            "val": 7
+          }
+        ],
+        "action": "RESET",
+        "target": "highAlarm"
+      },
+      {
+        "id": "N7",
+        "label": "Low pressure warning",
+        "when": [
+          {
+            "tag": "valid",
+            "op": "eq",
+            "val": true
+          },
+          {
+            "tag": "pressure",
+            "op": "lt",
+            "val": 2
+          }
+        ],
+        "action": "SET",
+        "target": "lowWarning"
+      },
+      {
+        "id": "N8",
+        "label": "Low warning reset",
+        "when": [
+          {
+            "tag": "valid",
+            "op": "eq",
+            "val": true
+          },
+          {
+            "tag": "pressure",
+            "op": "ge",
+            "val": 2.5
+          }
+        ],
+        "action": "RESET",
+        "target": "lowWarning"
+      },
+      {
+        "id": "N9",
+        "label": "Clear low warning on fault",
+        "when": [
+          {
+            "tag": "sensorFault",
+            "op": "eq",
+            "val": true
+          }
+        ],
+        "action": "RESET",
+        "target": "lowWarning"
+      },
+      {
+        "id": "N10",
+        "label": "START permissive",
+        "when": [
+          {
+            "tag": "start",
+            "op": "eq",
+            "val": true
+          },
+          {
+            "tag": "stop",
+            "op": "eq",
+            "val": false
+          },
+          {
+            "tag": "reset",
+            "op": "eq",
+            "val": false
+          },
+          {
+            "tag": "valid",
+            "op": "eq",
+            "val": true
+          },
+          {
+            "tag": "highAlarm",
+            "op": "eq",
+            "val": false
+          }
+        ],
+        "action": "SET",
+        "target": "run"
+      },
+      {
+        "id": "N11",
+        "label": "STOP priority",
+        "when": [
+          {
+            "tag": "stop",
+            "op": "eq",
+            "val": true
+          }
+        ],
+        "action": "RESET",
+        "target": "run"
+      },
+      {
+        "id": "N12",
+        "label": "RESET priority",
+        "when": [
+          {
+            "tag": "reset",
+            "op": "eq",
+            "val": true
+          }
+        ],
+        "action": "RESET",
+        "target": "run"
+      },
+      {
+        "id": "N13",
+        "label": "Pressure trip latches stop",
+        "when": [
+          {
+            "tag": "highAlarm",
+            "op": "eq",
+            "val": true
+          }
+        ],
+        "action": "RESET",
+        "target": "run"
+      },
+      {
+        "id": "N14",
+        "label": "Sensor fault latches stop",
+        "when": [
+          {
+            "tag": "sensorFault",
+            "op": "eq",
+            "val": true
+          }
+        ],
+        "action": "RESET",
+        "target": "run"
+      },
+      {
+        "id": "N15",
+        "label": "Compressor permissive",
+        "when": [
+          {
+            "tag": "run",
+            "op": "eq",
+            "val": true
+          },
+          {
+            "tag": "valid",
+            "op": "eq",
+            "val": true
+          },
+          {
+            "tag": "highAlarm",
+            "op": "eq",
+            "val": false
+          }
+        ],
+        "action": "COIL",
+        "target": "compressor"
+      }
+    ]
+  }
+}

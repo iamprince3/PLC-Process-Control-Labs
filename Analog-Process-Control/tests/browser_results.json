@@ -1,0 +1,151 @@
+{
+  "engine": "159.0.8154.112",
+  "passed": 9,
+  "failed": 0,
+  "page_errors": [],
+  "observations": [
+    {
+      "label": "750 count = 75\u00b0C",
+      "file": "01_temperature_scaling.png",
+      "expected": {
+        "temperature": 75,
+        "valid": true
+      },
+      "actual": {
+        "temperature": 75,
+        "valid": true
+      },
+      "pass": true,
+      "scan": 1,
+      "program": "scaling"
+    },
+    {
+      "label": "45\u00b0C alarm and cooling",
+      "file": "02_temperature_cooling_alarm.png",
+      "expected": {
+        "temperature": 45,
+        "fan": true,
+        "alarm": true
+      },
+      "actual": {
+        "temperature": 45,
+        "fan": true,
+        "alarm": true
+      },
+      "pass": true,
+      "scan": 4,
+      "program": "cooling"
+    },
+    {
+      "label": "29.9\u00b0C cooling reset",
+      "file": "03_cooling_reset.png",
+      "expected": {
+        "temperature": 29.9,
+        "fan": false,
+        "alarm": false
+      },
+      "actual": {
+        "temperature": 29.9,
+        "fan": false,
+        "alarm": false
+      },
+      "pass": true,
+      "scan": 6,
+      "program": "cooling"
+    },
+    {
+      "label": "50% pump remains latched ON",
+      "file": "04_tank_hysteresis.png",
+      "expected": {
+        "level": 50,
+        "run": true,
+        "pump": true
+      },
+      "actual": {
+        "level": 50,
+        "run": true,
+        "pump": true
+      },
+      "pass": true,
+      "scan": 2,
+      "program": "tank"
+    },
+    {
+      "label": "90% high level warning, pump OFF",
+      "file": "05_tank_high_warning.png",
+      "expected": {
+        "level": 90,
+        "warning": true,
+        "pump": false
+      },
+      "actual": {
+        "level": 90,
+        "warning": true,
+        "pump": false
+      },
+      "pass": true,
+      "scan": 4,
+      "program": "tank"
+    },
+    {
+      "label": "Nominal 5 bar, 12mA equivalent",
+      "file": "06_pressure_normal.png",
+      "expected": {
+        "pressure": 5,
+        "current": 12,
+        "compressor": true,
+        "highAlarm": false
+      },
+      "actual": {
+        "pressure": 5,
+        "current": 12,
+        "compressor": true,
+        "highAlarm": false
+      },
+      "pass": true,
+      "scan": 2,
+      "program": "pressure"
+    },
+    {
+      "label": "High-pressure trip holds at 7 bar",
+      "file": "07_pressure_alarm.png",
+      "expected": {
+        "pressure": 7,
+        "highAlarm": true,
+        "compressor": false,
+        "run": false
+      },
+      "actual": {
+        "pressure": 7,
+        "highAlarm": true,
+        "compressor": false,
+        "run": false
+      },
+      "pass": true,
+      "scan": 4,
+      "program": "pressure"
+    },
+    {
+      "label": "Alarm cleared at 6.99 bar; no restart",
+      "file": "08_pressure_recovery.png",
+      "expected": {
+        "pressure": 6.99,
+        "highAlarm": false,
+        "compressor": false
+      },
+      "actual": {
+        "pressure": 6.99,
+        "highAlarm": false,
+        "compressor": false
+      },
+      "pass": true,
+      "scan": 5,
+      "program": "pressure"
+    },
+    {
+      "label": "390px mobile layout no horizontal overflow",
+      "file": "09_mobile.png",
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "executed": 22,
+  "passed": 22,
+  "failed": 0,
+  "scan_ms": 100,
+  "tests": [
+    {
+      "name": "T01 Start latch",
+      "condition": "START press then release, auto",
+      "expected": "true/true/false",
+      "actual": "true/true/false",
+      "status": "PASS"
+    },
+    {
+      "name": "T02 Stop priority",
+      "condition": "Running then STOP",
+      "expected": "false/false/false",
+      "actual": "false/false/false",
+      "status": "PASS"
+    },
+    {
+      "name": "T03 Sensor triggers sequence",
+      "condition": "Object rising edge; nonmetal",
+      "expected": "true/false/true",
+      "actual": "true/false/true",
+      "status": "PASS"
+    },
+    {
+      "name": "T04 Metal diverter",
+      "condition": "Metal detected and accepted",
+      "expected": "true/true/true",
+      "actual": "true/true/true",
+      "status": "PASS"
+    },
+    {
+      "name": "T05 Nonmetal route",
+      "condition": "Nonmetal object",
+      "expected": "true/false",
+      "actual": "true/false",
+      "status": "PASS"
+    },
+    {
+      "name": "T06 TON before PT",
+      "condition": "19 scans of 100 ms, 1.9 s",
+      "expected": "1900/0/true",
+      "actual": "1900/0/true",
+      "status": "PASS"
+    },
+    {
+      "name": "T07 TON expiry and CTU",
+      "condition": "20 scans incl. trigger, 2.0 s",
+      "expected": "2000/1/false",
+      "actual": "2000/1/false",
+      "status": "PASS"
+    },
+    {
+      "name": "T08 Held sensor anti-repeat",
+      "condition": "Hold Object for 50 scans",
+      "expected": "1/1/0",
+      "actual": "1/1/0",
+      "status": "PASS"
+    },
+    {
+      "name": "T09 Lot limit",
+      "condition": "5 separate objects (3 metal, 2 nonmetal)",
+      "expected": "5/3/2/true/false/false/false",
+      "actual": "5/3/2/true/false/false/false",
+      "status": "PASS"
+    },
+    {
+      "name": "T10 Reject sixth item",
+      "condition": "Target reached; press START and new sensor",
+      "expected": "5/false/false",
+      "actual": "5/false/false",
+      "status": "PASS"
+    },
+    {
+      "name": "T11 Reset lot",
+      "condition": "Completed lot; safe RESET",
+      "expected": "0/false/false",
+      "actual": "0/false/false",
+      "status": "PASS"
+    },
+    {
+      "name": "T12 E-stop fault",
+      "condition": "E-stop during sorting",
+      "expected": "false/false/false/true",
+      "actual": "false/false/false/true",
+      "status": "PASS"
+    },
+    {
+      "name": "T13 Jam fault",
+      "condition": "Jam while feed running",
+      "expected": "true/false/false",
+      "actual": "true/false/false",
+      "status": "PASS"
+    },
+    {
+      "name": "T14 Motor trip",
+      "condition": "Trip during sorting",
+      "expected": "true/false/false",
+      "actual": "true/false/false",
+      "status": "PASS"
+    },
+    {
+      "name": "T15 Bin full fault",
+      "condition": "Bin full while running",
+      "expected": "true/false/false",
+      "actual": "true/false/false",
+      "status": "PASS"
+    },
+    {
+      "name": "T16 Reset blocked by fault",
+      "condition": "Jam still active; RESET",
+      "expected": "true/false",
+      "actual": "true/false",
+      "status": "PASS"
+    },
+    {
+      "name": "T17 Reset after clear",
+      "condition": "Clear jam, RESET; explicit START needed",
+      "expected": "false/false/false",
+      "actual": "false/false/false",
+      "status": "PASS"
+    },
+    {
+      "name": "T18 Manual jog",
+      "condition": "Select manual, START, JOG, object present",
+      "expected": "true/false/0",
+      "actual": "true/false/0",
+      "status": "PASS"
+    },
+    {
+      "name": "T19 Change mode stops",
+      "condition": "Auto sorting then manual mode",
+      "expected": "false/false/false/false",
+      "actual": "false/false/false/false",
+      "status": "PASS"
+    },
+    {
+      "name": "T20 Motor exclusivity",
+      "condition": "Sweep 64 deterministic input combinations",
+      "expected": "true",
+      "actual": "true",
+      "status": "PASS"
+    },
+    {
+      "name": "T21 Stop clears TON",
+      "condition": "Stop after nine scans",
+      "expected": "0/0/false",
+      "actual": "0/0/false",
+      "status": "PASS"
+    },
+    {
+      "name": "T22 No auto restart",
+      "condition": "Start held through trip clear/reset",
+      "expected": "false/false",
+      "actual": "false/false",
+      "status": "PASS"
+    }
+  ]
+}

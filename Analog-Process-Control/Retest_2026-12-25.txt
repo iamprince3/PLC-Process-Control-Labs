@@ -1,0 +1,23 @@
+{
+  "passed": 39,
+  "failed": 0,
+  "suites": [
+    [
+      "scaling",
+      7
+    ],
+    [
+      "cooling",
+      10
+    ],
+    [
+      "tank",
+      12
+    ],
+    [
+      "pressure",
+      10
+    ]
+  ],
+  "runtime": "v24.20.0"
+}

@@ -1,5 +1,7 @@
 # PLC Process Control Labs
 
+> Publication status: core source, original test results, and license are available. Screenshot, generated figure, and recorded CSV evidence is still being transferred; some evidence links may be temporarily unavailable.
+
 **Prince Kumar | Electrical Engineering**
 
 Four independently runnable PLC-style educational software simulations. The underlying logic, evidence JSON/CSV and original screenshots are from the original working projects. They are separate from the native CODESYS portfolio and are not hardware-control or safety-certified applications.

@@ -1,0 +1,274 @@
+{
+  "engine": "Portable LD scan simulator (JavaScript / Chromium; same engine also tested in Node.js)",
+  "scan_ms": 100,
+  "tests": [
+    {
+      "task": "T1",
+      "id": "SR-01",
+      "scenario": "START then release",
+      "expected": "Run remains ON",
+      "actual": "Run=ON",
+      "pass": true
+    },
+    {
+      "task": "T1",
+      "id": "SR-02",
+      "scenario": "STOP after a latched start",
+      "expected": "Run turns OFF",
+      "actual": "Run=OFF",
+      "pass": true
+    },
+    {
+      "task": "T1",
+      "id": "SR-03",
+      "scenario": "RESET after a latched start",
+      "expected": "Run turns OFF",
+      "actual": "Run=OFF",
+      "pass": true
+    },
+    {
+      "task": "T1",
+      "id": "SR-04",
+      "scenario": "START and STOP same scan, then release only STOP",
+      "expected": "Run stays OFF; no auto-restart",
+      "actual": "Run=OFF",
+      "pass": true
+    },
+    {
+      "task": "T1",
+      "id": "SR-05",
+      "scenario": "START and RESET same scan; next fresh START",
+      "expected": "Reset dominates; fresh start works",
+      "actual": "First scan OFF; Run=ON",
+      "pass": true
+    },
+    {
+      "task": "T2",
+      "id": "MI-01",
+      "scenario": "Start M1 from idle",
+      "expected": "M1/Lamp1 ON, M2/Lamp2 OFF",
+      "actual": "M1=ON, M2=OFF, Lamp1=ON, Lamp2=OFF",
+      "pass": true
+    },
+    {
+      "task": "T2",
+      "id": "MI-02",
+      "scenario": "Request M2 while M1 runs",
+      "expected": "M2 remains OFF",
+      "actual": "M1=ON, M2=OFF",
+      "pass": true
+    },
+    {
+      "task": "T2",
+      "id": "MI-03",
+      "scenario": "Stop M1, start M2, then request M1",
+      "expected": "M2 only; M1 blocked",
+      "actual": "M1=OFF, M2=ON, Lamp1=OFF, Lamp2=ON",
+      "pass": true
+    },
+    {
+      "task": "T2",
+      "id": "MI-04",
+      "scenario": "Simultaneous starts from idle",
+      "expected": "Reject both",
+      "actual": "M1=OFF, M2=OFF",
+      "pass": true
+    },
+    {
+      "task": "T2",
+      "id": "MI-05",
+      "scenario": "Stop M1 and request M2 in the same scan",
+      "expected": "Both OFF; M2 must be requested anew",
+      "actual": "M1=OFF, M2=OFF",
+      "pass": true
+    },
+    {
+      "task": "T2",
+      "id": "MI-06",
+      "scenario": "Independent M2 stop",
+      "expected": "M2 and its lamp turn OFF",
+      "actual": "M2=OFF, Lamp2=OFF",
+      "pass": true
+    },
+    {
+      "task": "T2",
+      "id": "MI-07",
+      "scenario": "All two-scan digital input combinations",
+      "expected": "Opposed commands never simultaneously true",
+      "actual": "256 two-scan input pairs checked; zero conflicts",
+      "pass": true
+    },
+    {
+      "task": "T3",
+      "id": "FR-01",
+      "scenario": "Forward then release command",
+      "expected": "Forward command and lamp ON",
+      "actual": "KF=ON, KR=OFF, LF=ON, LR=OFF",
+      "pass": true
+    },
+    {
+      "task": "T3",
+      "id": "FR-02",
+      "scenario": "Reverse request while forward runs",
+      "expected": "Reverse rejected",
+      "actual": "KF=ON, KR=OFF",
+      "pass": true
+    },
+    {
+      "task": "T3",
+      "id": "FR-03",
+      "scenario": "STOP then issue a fresh reverse request",
+      "expected": "Forward OFF; reverse and reverse lamp ON",
+      "actual": "KF=OFF, KR=ON, LF=OFF, LR=ON",
+      "pass": true
+    },
+    {
+      "task": "T3",
+      "id": "FR-04",
+      "scenario": "Request both directions from idle",
+      "expected": "Commands and lamps OFF",
+      "actual": "KF=OFF, KR=OFF, LF=OFF, LR=OFF",
+      "pass": true
+    },
+    {
+      "task": "T3",
+      "id": "FR-05",
+      "scenario": "Ask for reverse with STOP held",
+      "expected": "Both OFF; no start on STOP release",
+      "actual": "KF=OFF, KR=OFF",
+      "pass": true
+    },
+    {
+      "task": "T3",
+      "id": "FR-06",
+      "scenario": "All two-scan digital input combinations",
+      "expected": "Opposed commands never simultaneously true",
+      "actual": "64 two-scan input pairs checked; zero conflicts",
+      "pass": true
+    },
+    {
+      "task": "T4",
+      "id": "SQ-01",
+      "scenario": "START, then object sensed",
+      "expected": "Motor ON initially; stops for processing after sensor",
+      "actual": "START Motor=ON; Motor=OFF, Processing=ON, CounterCV=0",
+      "pass": true
+    },
+    {
+      "task": "T4",
+      "id": "SQ-02",
+      "scenario": "Observe 4.9 s and 5.0 s after detection",
+      "expected": "No count at 4.9 s; count 1 and motor restarts at 5.0 s",
+      "actual": "4.9 s: CV=0; 5.0 s: CounterCV=1, Motor=ON, Processing=OFF",
+      "pass": true
+    },
+    {
+      "task": "T4",
+      "id": "SQ-03",
+      "scenario": "Sensor remains high after an item finishes",
+      "expected": "No double count",
+      "actual": "CounterCV=1, Motor=ON, Done=OFF",
+      "pass": true
+    },
+    {
+      "task": "T4",
+      "id": "SQ-04",
+      "scenario": "Execute five distinct sensor cycles",
+      "expected": "CV=5, motor OFF, completion lamp ON",
+      "actual": "CounterCV=5, Done=ON, Motor=OFF",
+      "pass": true
+    },
+    {
+      "task": "T4",
+      "id": "SQ-05",
+      "scenario": "Abort item 2 midway with STOP",
+      "expected": "CV=1 remains, incomplete item not counted",
+      "actual": "CounterCV=1, Done=OFF, Motor=OFF, Processing=OFF",
+      "pass": true
+    },
+    {
+      "task": "T4",
+      "id": "SQ-06",
+      "scenario": "RESET after batch completion",
+      "expected": "CV=0; completion and motor OFF",
+      "actual": "CounterCV=0, Done=OFF, Motor=OFF",
+      "pass": true
+    },
+    {
+      "task": "T4",
+      "id": "SQ-07",
+      "scenario": "Sensor held while the conveyor starts",
+      "expected": "No object until fresh edge",
+      "actual": "CounterCV=0, Processing=ON",
+      "pass": true
+    },
+    {
+      "task": "T5",
+      "id": "WP-01",
+      "scenario": "Arm in Auto with both probes dry",
+      "expected": "Pump runs automatically",
+      "actual": "Pump=ON, Alarm=OFF, ArmedLamp=ON",
+      "pass": true
+    },
+    {
+      "task": "T5",
+      "id": "WP-02",
+      "scenario": "Low probe wets while filling, then high probe wets",
+      "expected": "Pump stays ON between thresholds and stops at high",
+      "actual": "Between: Pump=ON; high: Pump=OFF, Alarm=OFF",
+      "pass": true
+    },
+    {
+      "task": "T5",
+      "id": "WP-03",
+      "scenario": "After high cutoff, lower level below low threshold",
+      "expected": "No restart at mid-level; resumes when both dry",
+      "actual": "Mid-level OFF; dry: Pump=ON",
+      "pass": true
+    },
+    {
+      "task": "T5",
+      "id": "WP-04",
+      "scenario": "Mode change, re-arm, manual JOG, then release",
+      "expected": "Disarms on mode change; JOG holds the pump only while pressed",
+      "actual": "JOG held ON; released: Pump=OFF, ArmedLamp=ON",
+      "pass": true
+    },
+    {
+      "task": "T5",
+      "id": "WP-05",
+      "scenario": "Manual JOG with both probes wet",
+      "expected": "High-level inhibit remains active",
+      "actual": "Pump=OFF, Alarm=OFF, ArmedLamp=ON",
+      "pass": true
+    },
+    {
+      "task": "T5",
+      "id": "WP-06",
+      "scenario": "Inject high wet / low dry; RESET while invalid",
+      "expected": "Fault remains latched, pump OFF",
+      "actual": "Pump=OFF, Alarm=ON, ArmedLamp=OFF",
+      "pass": true
+    },
+    {
+      "task": "T5",
+      "id": "WP-07",
+      "scenario": "Clear probes, RESET, then fresh START",
+      "expected": "No auto-restart after fault; manual re-arm required",
+      "actual": "After reset OFF; Pump=ON, Alarm=OFF, ArmedLamp=ON",
+      "pass": true
+    },
+    {
+      "task": "T5",
+      "id": "WP-08",
+      "scenario": "Simulated E-STOP while filling; release then STOP after rearm",
+      "expected": "Both stop requests disarm; no restart on release",
+      "actual": "Pump=OFF, ArmedLamp=OFF",
+      "pass": true
+    }
+  ],
+  "summary": {
+    "passed": 33,
+    "total": 33
+  }
+}

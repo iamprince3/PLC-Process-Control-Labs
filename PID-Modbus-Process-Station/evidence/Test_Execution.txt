@@ -1,0 +1,14 @@
+test_hmi_interlocks (__main__.TestWeek5.test_hmi_interlocks) ... ok
+test_level_50 (__main__.TestWeek5.test_level_50) ... ok
+test_level_change (__main__.TestWeek5.test_level_change) ... ok
+test_modbus (__main__.TestWeek5.test_modbus) ... ok
+test_saturation (__main__.TestWeek5.test_saturation) ... ok
+test_temperature_45 (__main__.TestWeek5.test_temperature_45) ... ok
+test_temperature_55 (__main__.TestWeek5.test_temperature_55) ... ok
+test_temperature_change (__main__.TestWeek5.test_temperature_change) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.570s
+
+OK
+Executed cases 19 passed 19

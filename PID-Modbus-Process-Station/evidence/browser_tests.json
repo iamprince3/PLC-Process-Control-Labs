@@ -1,0 +1,58 @@
+[
+  {
+    "id": "HMI-01",
+    "scenario": "START button",
+    "expected": "RUNNING status",
+    "actual": "RUNNING",
+    "status": "PASS"
+  },
+  {
+    "id": "HMI-02",
+    "scenario": "Five 60 s steps",
+    "expected": "PV close to temperature and level SP",
+    "actual": "45.000 C, 50.000%, outputs 35.38/45.00%",
+    "status": "PASS"
+  },
+  {
+    "id": "HMI-03",
+    "scenario": "FC03 read button",
+    "expected": "8 actual registers appear",
+    "actual": "8",
+    "status": "PASS"
+  },
+  {
+    "id": "HMI-04",
+    "scenario": "FC06 stop command",
+    "expected": "RUN stopped, outputs zero",
+    "actual": "0.0% / 0.0%",
+    "status": "PASS"
+  },
+  {
+    "id": "HMI-05",
+    "scenario": "Sensor fault button",
+    "expected": "Alarm latched, stop and outputs zero",
+    "actual": "ALARM LATCHED",
+    "status": "PASS"
+  },
+  {
+    "id": "HMI-06",
+    "scenario": "Start with alarm",
+    "expected": "Blocked",
+    "actual": "START inhibited: alarm or sensor fault",
+    "status": "PASS"
+  },
+  {
+    "id": "HMI-07",
+    "scenario": "Clear fault then RESET",
+    "expected": "Alarm clear, initial PVs restored",
+    "actual": "22.0 / 25.0",
+    "status": "PASS"
+  },
+  {
+    "id": "HMI-08",
+    "scenario": "Browser exception check",
+    "expected": "No uncaught page errors",
+    "actual": "[]",
+    "status": "PASS"
+  }
+]

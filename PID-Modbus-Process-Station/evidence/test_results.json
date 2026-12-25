@@ -1,0 +1,198 @@
+{
+  "unittest_methods": 8,
+  "unittest_failures": 0,
+  "unittest_errors": 0,
+  "assertion_cases": [
+    {
+      "id": "M-01",
+      "scenario": "START -> five model scans",
+      "expected": "RUN and both outputs >0",
+      "actual": "RUN=True; heater=75.16; pump=44.75",
+      "status": "PASS"
+    },
+    {
+      "id": "M-02",
+      "scenario": "STOP",
+      "expected": "RUN false; outputs zero",
+      "actual": "RUN=False; outputs=0.0,0.0",
+      "status": "PASS"
+    },
+    {
+      "id": "M-03",
+      "scenario": "RESET while stopped and safe",
+      "expected": "Initial 22 C, 25%, timer zero",
+      "actual": "T=22.00; L=25.00; t=0.0",
+      "status": "PASS"
+    },
+    {
+      "id": "M-04",
+      "scenario": "Sensor fault while RUN",
+      "expected": "Latched alarm; both outputs disabled",
+      "actual": "Alarm=True; RUN=False; outputs=0.0,0.0",
+      "status": "PASS"
+    },
+    {
+      "id": "M-05",
+      "scenario": "START/RESET with active sensor fault",
+      "expected": "Command rejected",
+      "actual": "True",
+      "status": "PASS"
+    },
+    {
+      "id": "M-06",
+      "scenario": "RESET with active sensor fault",
+      "expected": "Command rejected",
+      "actual": "True",
+      "status": "PASS"
+    },
+    {
+      "id": "M-07",
+      "scenario": "Clear injected fault, safe RESET",
+      "expected": "Alarm false, RUN remains false",
+      "actual": "Alarm=False; RUN=False",
+      "status": "PASS"
+    },
+    {
+      "id": "T2-01",
+      "scenario": "Level SP 50%; drain disturbance 0.4->1.4 %/s",
+      "expected": "PV within 0.5% before and after",
+      "actual": "Before=50.000, after=50.000, pump=53.33%",
+      "status": "PASS"
+    },
+    {
+      "id": "T2-02",
+      "scenario": "Level SP step 50->65%",
+      "expected": "Settled final error <=0.5%",
+      "actual": "PV=65.000%; pump=57.50%",
+      "status": "PASS"
+    },
+    {
+      "id": "T3-01",
+      "scenario": "FC03 real TCP read HR0..7",
+      "expected": "Temp=220, level=250, outputs=0, SPs 450/500, run=0, alarm=0",
+      "actual": "[220, 250, 0, 0, 450, 500, 0, 0]",
+      "status": "PASS"
+    },
+    {
+      "id": "T3-02",
+      "scenario": "FC06 write temperature SP=480, level SP=600, run=1",
+      "expected": "SP 48 C/60%; running true",
+      "actual": "[480, 600, 1]",
+      "status": "PASS"
+    },
+    {
+      "id": "T3-03",
+      "scenario": "FC03 read process/outputs after 10 scans",
+      "expected": "PV changes, actuator output >0",
+      "actual": "[358, 524, 769, 496]",
+      "status": "PASS"
+    },
+    {
+      "id": "T3-04",
+      "scenario": "FC06 STOP then read outputs",
+      "expected": "heater/pump and RUN all zero",
+      "actual": "[0, 0, 480, 600, 0, 0]",
+      "status": "PASS"
+    },
+    {
+      "id": "T3-05",
+      "scenario": "FC06 rejects read-only PV register",
+      "expected": "Exception 02",
+      "actual": "True",
+      "status": "PASS"
+    },
+    {
+      "id": "T3-06",
+      "scenario": "FC06 invalid SP",
+      "expected": "Exception 03",
+      "actual": "True",
+      "status": "PASS"
+    },
+    {
+      "id": "M-08",
+      "scenario": "Large setpoint errors / bounded output",
+      "expected": "Every output in [0,100]%",
+      "actual": "Min=0.00, max=100.00",
+      "status": "PASS"
+    },
+    {
+      "id": "T1-01",
+      "scenario": "Temperature SP 45 C; thermal load +5 C equivalent at t=450s",
+      "expected": "Both settled PV errors <=0.5 C",
+      "actual": "Before=45.000, after=45.000, heater=43.08%",
+      "status": "PASS"
+    },
+    {
+      "id": "T1-02",
+      "scenario": "Temperature SP 55 C",
+      "expected": "Settled PV 55 +/-0.5 C",
+      "actual": "PV=55.000 C; heater=50.77%",
+      "status": "PASS"
+    },
+    {
+      "id": "T1-03",
+      "scenario": "Temperature SP step 45 ->52 C",
+      "expected": "Settled final error <=0.5 C",
+      "actual": "PV=52.000 C",
+      "status": "PASS"
+    }
+  ],
+  "modbus_packets": [
+    {
+      "request": "00 01 00 00 00 06 01 03 00 00 00 08",
+      "response": "00 01 00 00 00 13 01 03 10 00 DC 00 FA 00 00 00 00 01 C2 01 F4 00 00 00 00",
+      "peer": "127.0.0.1:39184"
+    },
+    {
+      "request": "00 02 00 00 00 06 01 06 00 04 01 E0",
+      "response": "00 02 00 00 00 06 01 06 00 04 01 E0",
+      "peer": "127.0.0.1:39198"
+    },
+    {
+      "request": "00 03 00 00 00 06 01 06 00 05 02 58",
+      "response": "00 03 00 00 00 06 01 06 00 05 02 58",
+      "peer": "127.0.0.1:39204"
+    },
+    {
+      "request": "00 04 00 00 00 06 01 06 00 06 00 01",
+      "response": "00 04 00 00 00 06 01 06 00 06 00 01",
+      "peer": "127.0.0.1:39208"
+    },
+    {
+      "request": "00 05 00 00 00 06 01 03 00 04 00 03",
+      "response": "00 05 00 00 00 09 01 03 06 01 E0 02 58 00 01",
+      "peer": "127.0.0.1:39224"
+    },
+    {
+      "request": "00 06 00 00 00 06 01 03 00 04 00 03",
+      "response": "00 06 00 00 00 09 01 03 06 01 E0 02 58 00 01",
+      "peer": "127.0.0.1:39232"
+    },
+    {
+      "request": "00 07 00 00 00 06 01 03 00 00 00 04",
+      "response": "00 07 00 00 00 0B 01 03 08 01 66 02 0C 03 01 01 F0",
+      "peer": "127.0.0.1:39244"
+    },
+    {
+      "request": "00 08 00 00 00 06 01 06 00 06 00 00",
+      "response": "00 08 00 00 00 06 01 06 00 06 00 00",
+      "peer": "127.0.0.1:39248"
+    },
+    {
+      "request": "00 09 00 00 00 06 01 03 00 02 00 06",
+      "response": "00 09 00 00 00 0F 01 03 0C 00 00 00 00 01 E0 02 58 00 00 00 00",
+      "peer": "127.0.0.1:39256"
+    },
+    {
+      "request": "00 0A 00 00 00 06 01 06 00 00 00 64",
+      "response": "00 0A 00 00 00 03 01 86 02",
+      "peer": "127.0.0.1:39266"
+    },
+    {
+      "request": "00 0B 00 00 00 06 01 06 00 04 03 20",
+      "response": "00 0B 00 00 00 03 01 86 03",
+      "peer": "127.0.0.1:39272"
+    }
+  ],
+  "pass": true
+}

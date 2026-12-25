@@ -1,0 +1,1975 @@
+{
+  "states": {
+    "idle": {
+      "Start": false,
+      "Stop": false,
+      "Reset": false,
+      "EStop": false,
+      "Auto": true,
+      "Jog": false,
+      "Object": false,
+      "Metal": false,
+      "Jam": false,
+      "Trip": false,
+      "BinFull": false,
+      "LastAuto": true,
+      "FaultNow": false,
+      "ResetOK": false,
+      "ModeChange": false,
+      "StartEdge": false,
+      "ObjectEdge": false,
+      "Accept": false,
+      "Busy": false,
+      "SortT.ET": 0,
+      "SortT.Q": false,
+      "DonePulse": false,
+      "Total.CV": 0,
+      "Total.Q": false,
+      "MetalC.CV": 0,
+      "MetalC.Q": false,
+      "NonmetalC.CV": 0,
+      "NonmetalC.Q": false,
+      "LotDone": false,
+      "M1": false,
+      "M2": false,
+      "Diverter": false,
+      "Alarm": false,
+      "RunLamp": false,
+      "LastStart": false,
+      "LastObject": false,
+      "time": 100,
+      "scanNumber": 1,
+      "trace": [
+        {
+          "id": "N01",
+          "power": false,
+          "branches": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N02",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N03",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N04",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N05",
+          "power": false,
+          "branches": [
+            false,
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N06",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N07",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N08",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N09",
+          "power": false,
+          "branches": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N10",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N11",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N12",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N13",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N14",
+          "power": true,
+          "branches": [
+            true,
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N15",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N16",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N17",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N18",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N19",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N20",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N21",
+          "power": false,
+          "branches": [
+            false,
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N22",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N23",
+          "power": false,
+          "branches": [
+            false,
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N24",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N25",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N26",
+          "power": false,
+          "branches": [
+            false,
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N27",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N28",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N29",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N30",
+          "power": true,
+          "branches": [
+            true
+          ],
+          "value": true
+        }
+      ],
+      "Run": false,
+      "Fault": false,
+      "MetalLatched": false
+    },
+    "metal": {
+      "Start": false,
+      "Stop": false,
+      "Reset": false,
+      "EStop": false,
+      "Auto": true,
+      "Jog": false,
+      "Object": true,
+      "Metal": true,
+      "Jam": false,
+      "Trip": false,
+      "BinFull": false,
+      "LastAuto": true,
+      "FaultNow": false,
+      "ResetOK": false,
+      "ModeChange": false,
+      "StartEdge": false,
+      "ObjectEdge": false,
+      "Accept": false,
+      "Busy": true,
+      "SortT.ET": 500,
+      "SortT.Q": false,
+      "DonePulse": false,
+      "Total.CV": 0,
+      "Total.Q": false,
+      "MetalC.CV": 0,
+      "MetalC.Q": false,
+      "NonmetalC.CV": 0,
+      "NonmetalC.Q": false,
+      "LotDone": false,
+      "M1": false,
+      "M2": true,
+      "Diverter": true,
+      "Alarm": false,
+      "RunLamp": true,
+      "LastStart": false,
+      "LastObject": true,
+      "Run": true,
+      "MetalLatched": true,
+      "time": 800,
+      "scanNumber": 8,
+      "trace": [
+        {
+          "id": "N01",
+          "power": false,
+          "branches": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N02",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N03",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N04",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N05",
+          "power": false,
+          "branches": [
+            false,
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N06",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N07",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N08",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": true
+        },
+        {
+          "id": "N09",
+          "power": false,
+          "branches": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "value": true
+        },
+        {
+          "id": "N10",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N11",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": true
+        },
+        {
+          "id": "N12",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": true
+        },
+        {
+          "id": "N13",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": true
+        },
+        {
+          "id": "N14",
+          "power": false,
+          "branches": [
+            false,
+            false
+          ],
+          "value": true
+        },
+        {
+          "id": "N15",
+          "power": true,
+          "branches": [
+            true
+          ],
+          "value": false
+        },
+        {
+          "id": "N16",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N17",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N18",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N19",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N20",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N21",
+          "power": false,
+          "branches": [
+            false,
+            false
+          ],
+          "value": true
+        },
+        {
+          "id": "N22",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": true
+        },
+        {
+          "id": "N23",
+          "power": false,
+          "branches": [
+            false,
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N24",
+          "power": true,
+          "branches": [
+            true
+          ],
+          "value": true
+        },
+        {
+          "id": "N25",
+          "power": true,
+          "branches": [
+            true
+          ],
+          "value": true
+        },
+        {
+          "id": "N26",
+          "power": false,
+          "branches": [
+            false,
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N27",
+          "power": true,
+          "branches": [
+            true
+          ],
+          "value": true
+        },
+        {
+          "id": "N28",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N29",
+          "power": true,
+          "branches": [
+            true
+          ],
+          "value": true
+        },
+        {
+          "id": "N30",
+          "power": true,
+          "branches": [
+            true
+          ],
+          "value": true
+        }
+      ],
+      "Fault": false
+    },
+    "lot": {
+      "Start": false,
+      "Stop": false,
+      "Reset": false,
+      "EStop": false,
+      "Auto": true,
+      "Jog": false,
+      "Object": false,
+      "Metal": true,
+      "Jam": false,
+      "Trip": false,
+      "BinFull": false,
+      "LastAuto": true,
+      "FaultNow": false,
+      "ResetOK": false,
+      "ModeChange": false,
+      "StartEdge": false,
+      "ObjectEdge": false,
+      "Accept": false,
+      "Busy": false,
+      "SortT.ET": 0,
+      "SortT.Q": false,
+      "DonePulse": false,
+      "Total.CV": 5,
+      "Total.Q": true,
+      "MetalC.CV": 3,
+      "MetalC.Q": false,
+      "NonmetalC.CV": 2,
+      "NonmetalC.Q": false,
+      "LotDone": true,
+      "M1": false,
+      "M2": false,
+      "Diverter": false,
+      "Alarm": true,
+      "RunLamp": false,
+      "LastStart": false,
+      "LastObject": false,
+      "Run": false,
+      "MetalLatched": true,
+      "time": 11700,
+      "scanNumber": 117,
+      "trace": [
+        {
+          "id": "N01",
+          "power": false,
+          "branches": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N02",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N03",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N04",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N05",
+          "power": false,
+          "branches": [
+            false,
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N06",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N07",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N08",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N09",
+          "power": true,
+          "branches": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "value": false
+        },
+        {
+          "id": "N10",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N11",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N12",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": true
+        },
+        {
+          "id": "N13",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": true
+        },
+        {
+          "id": "N14",
+          "power": true,
+          "branches": [
+            true,
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N15",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N16",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N17",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": true
+        },
+        {
+          "id": "N18",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N19",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N20",
+          "power": true,
+          "branches": [
+            true
+          ],
+          "value": true
+        },
+        {
+          "id": "N21",
+          "power": false,
+          "branches": [
+            false,
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N22",
+          "power": true,
+          "branches": [
+            true
+          ],
+          "value": false
+        },
+        {
+          "id": "N23",
+          "power": false,
+          "branches": [
+            false,
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N24",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N25",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N26",
+          "power": true,
+          "branches": [
+            false,
+            true
+          ],
+          "value": true
+        },
+        {
+          "id": "N27",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N28",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N29",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N30",
+          "power": true,
+          "branches": [
+            true
+          ],
+          "value": true
+        }
+      ],
+      "Fault": false
+    },
+    "jam": {
+      "Start": false,
+      "Stop": false,
+      "Reset": false,
+      "EStop": false,
+      "Auto": true,
+      "Jog": false,
+      "Object": false,
+      "Metal": true,
+      "Jam": true,
+      "Trip": false,
+      "BinFull": false,
+      "LastAuto": true,
+      "FaultNow": true,
+      "ResetOK": false,
+      "ModeChange": false,
+      "StartEdge": false,
+      "ObjectEdge": false,
+      "Accept": false,
+      "Busy": false,
+      "SortT.ET": 0,
+      "SortT.Q": false,
+      "DonePulse": false,
+      "Total.CV": 0,
+      "Total.Q": false,
+      "MetalC.CV": 0,
+      "MetalC.Q": false,
+      "NonmetalC.CV": 0,
+      "NonmetalC.Q": false,
+      "LotDone": false,
+      "M1": false,
+      "M2": false,
+      "Diverter": false,
+      "Alarm": true,
+      "RunLamp": false,
+      "LastStart": false,
+      "LastObject": false,
+      "Run": false,
+      "MetalLatched": true,
+      "Fault": true,
+      "time": 12200,
+      "scanNumber": 122,
+      "trace": [
+        {
+          "id": "N01",
+          "power": true,
+          "branches": [
+            false,
+            true,
+            false,
+            false
+          ],
+          "value": true
+        },
+        {
+          "id": "N02",
+          "power": true,
+          "branches": [
+            true
+          ],
+          "value": true
+        },
+        {
+          "id": "N03",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N04",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": true
+        },
+        {
+          "id": "N05",
+          "power": false,
+          "branches": [
+            false,
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N06",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N07",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N08",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": true
+        },
+        {
+          "id": "N09",
+          "power": true,
+          "branches": [
+            false,
+            true,
+            true,
+            false,
+            false,
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N10",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N11",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N12",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": true
+        },
+        {
+          "id": "N13",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": true
+        },
+        {
+          "id": "N14",
+          "power": true,
+          "branches": [
+            true,
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N15",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N16",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N17",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N18",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N19",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N20",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N21",
+          "power": false,
+          "branches": [
+            false,
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N22",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N23",
+          "power": false,
+          "branches": [
+            false,
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N24",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N25",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N26",
+          "power": true,
+          "branches": [
+            true,
+            false
+          ],
+          "value": true
+        },
+        {
+          "id": "N27",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N28",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N29",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N30",
+          "power": true,
+          "branches": [
+            true
+          ],
+          "value": true
+        }
+      ]
+    },
+    "manual": {
+      "Start": false,
+      "Stop": false,
+      "Reset": false,
+      "EStop": false,
+      "Auto": false,
+      "Jog": true,
+      "Object": false,
+      "Metal": true,
+      "Jam": false,
+      "Trip": false,
+      "BinFull": false,
+      "LastAuto": false,
+      "FaultNow": false,
+      "ResetOK": false,
+      "ModeChange": false,
+      "StartEdge": false,
+      "ObjectEdge": false,
+      "Accept": false,
+      "Busy": false,
+      "SortT.ET": 0,
+      "SortT.Q": false,
+      "DonePulse": false,
+      "Total.CV": 0,
+      "Total.Q": false,
+      "MetalC.CV": 0,
+      "MetalC.Q": false,
+      "NonmetalC.CV": 0,
+      "NonmetalC.Q": false,
+      "LotDone": false,
+      "M1": true,
+      "M2": false,
+      "Diverter": false,
+      "Alarm": false,
+      "RunLamp": true,
+      "LastStart": false,
+      "LastObject": false,
+      "Run": true,
+      "MetalLatched": true,
+      "Fault": false,
+      "time": 12900,
+      "scanNumber": 129,
+      "trace": [
+        {
+          "id": "N01",
+          "power": false,
+          "branches": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N02",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N03",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N04",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N05",
+          "power": false,
+          "branches": [
+            false,
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N06",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N07",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N08",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": true
+        },
+        {
+          "id": "N09",
+          "power": false,
+          "branches": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "value": true
+        },
+        {
+          "id": "N10",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N11",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N12",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": true
+        },
+        {
+          "id": "N13",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": true
+        },
+        {
+          "id": "N14",
+          "power": true,
+          "branches": [
+            false,
+            true
+          ],
+          "value": false
+        },
+        {
+          "id": "N15",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N16",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N17",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N18",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N19",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N20",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N21",
+          "power": false,
+          "branches": [
+            false,
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N22",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": true
+        },
+        {
+          "id": "N23",
+          "power": true,
+          "branches": [
+            false,
+            true
+          ],
+          "value": true
+        },
+        {
+          "id": "N24",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N25",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N26",
+          "power": false,
+          "branches": [
+            false,
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N27",
+          "power": true,
+          "branches": [
+            true
+          ],
+          "value": true
+        },
+        {
+          "id": "N28",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N29",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        },
+        {
+          "id": "N30",
+          "power": false,
+          "branches": [
+            false
+          ],
+          "value": false
+        }
+      ]
+    }
+  },
+  "rungs": [
+    {
+      "id": "N01",
+      "title": "Live fault conditions",
+      "branches": [
+        [
+          "EStop"
+        ],
+        [
+          "Jam"
+        ],
+        [
+          "Trip"
+        ],
+        [
+          "BinFull"
+        ]
+      ],
+      "action": {
+        "type": "COIL",
+        "target": "FaultNow"
+      }
+    },
+    {
+      "id": "N02",
+      "title": "Latch fault",
+      "branches": [
+        [
+          "FaultNow"
+        ]
+      ],
+      "action": {
+        "type": "SET",
+        "target": "Fault"
+      }
+    },
+    {
+      "id": "N03",
+      "title": "Safe reset permissive",
+      "branches": [
+        [
+          "Reset",
+          "!FaultNow"
+        ]
+      ],
+      "action": {
+        "type": "COIL",
+        "target": "ResetOK"
+      }
+    },
+    {
+      "id": "N04",
+      "title": "Clear latched fault",
+      "branches": [
+        [
+          "ResetOK"
+        ]
+      ],
+      "action": {
+        "type": "RESET",
+        "target": "Fault"
+      }
+    },
+    {
+      "id": "N05",
+      "title": "Mode transition interlock",
+      "branches": [
+        [
+          "Auto",
+          "!LastAuto"
+        ],
+        [
+          "!Auto",
+          "LastAuto"
+        ]
+      ],
+      "action": {
+        "type": "COIL",
+        "target": "ModeChange"
+      }
+    },
+    {
+      "id": "N06",
+      "title": "Rising START pulse",
+      "branches": [
+        [
+          "Start",
+          "!LastStart"
+        ]
+      ],
+      "action": {
+        "type": "COIL",
+        "target": "StartEdge"
+      }
+    },
+    {
+      "id": "N07",
+      "title": "Rising object sensor",
+      "branches": [
+        [
+          "Object",
+          "!LastObject"
+        ]
+      ],
+      "action": {
+        "type": "COIL",
+        "target": "ObjectEdge"
+      }
+    },
+    {
+      "id": "N08",
+      "title": "Set run latch",
+      "branches": [
+        [
+          "StartEdge",
+          "!Stop",
+          "!Fault",
+          "!FaultNow",
+          "!Reset",
+          "!ModeChange",
+          "!LotDone"
+        ]
+      ],
+      "action": {
+        "type": "SET",
+        "target": "Run"
+      }
+    },
+    {
+      "id": "N09",
+      "title": "Reset run with priority",
+      "branches": [
+        [
+          "Stop"
+        ],
+        [
+          "Fault"
+        ],
+        [
+          "FaultNow"
+        ],
+        [
+          "Reset"
+        ],
+        [
+          "ModeChange"
+        ],
+        [
+          "LotDone"
+        ]
+      ],
+      "action": {
+        "type": "RESET",
+        "target": "Run"
+      }
+    },
+    {
+      "id": "N10",
+      "title": "Capture new object",
+      "branches": [
+        [
+          "Run",
+          "Auto",
+          "ObjectEdge",
+          "!Busy",
+          "!LotDone"
+        ]
+      ],
+      "action": {
+        "type": "COIL",
+        "target": "Accept"
+      }
+    },
+    {
+      "id": "N11",
+      "title": "Set sorting busy",
+      "branches": [
+        [
+          "Accept"
+        ]
+      ],
+      "action": {
+        "type": "SET",
+        "target": "Busy"
+      }
+    },
+    {
+      "id": "N12",
+      "title": "Remember metal classification",
+      "branches": [
+        [
+          "Accept",
+          "Metal"
+        ]
+      ],
+      "action": {
+        "type": "SET",
+        "target": "MetalLatched"
+      }
+    },
+    {
+      "id": "N13",
+      "title": "Remember nonmetal classification",
+      "branches": [
+        [
+          "Accept",
+          "!Metal"
+        ]
+      ],
+      "action": {
+        "type": "RESET",
+        "target": "MetalLatched"
+      }
+    },
+    {
+      "id": "N14",
+      "title": "Abort sorting when run drops",
+      "branches": [
+        [
+          "!Run"
+        ],
+        [
+          "!Auto"
+        ]
+      ],
+      "action": {
+        "type": "RESET",
+        "target": "Busy"
+      }
+    },
+    {
+      "id": "N15",
+      "title": "Dwell / sorting TON, 2 s",
+      "branches": [
+        [
+          "Run",
+          "Auto",
+          "Busy"
+        ]
+      ],
+      "action": {
+        "type": "TON",
+        "target": "SortT",
+        "pt": 2000
+      }
+    },
+    {
+      "id": "N16",
+      "title": "Completed sort pulse",
+      "branches": [
+        [
+          "SortT.Q",
+          "Busy",
+          "Run",
+          "Auto"
+        ]
+      ],
+      "action": {
+        "type": "COIL",
+        "target": "DonePulse"
+      }
+    },
+    {
+      "id": "N17",
+      "title": "Total lot CTU, preset 5",
+      "branches": [
+        [
+          "DonePulse"
+        ]
+      ],
+      "action": {
+        "type": "CTU",
+        "target": "Total",
+        "pv": 5,
+        "resetBit": "ResetOK"
+      }
+    },
+    {
+      "id": "N18",
+      "title": "Metal CTU",
+      "branches": [
+        [
+          "DonePulse",
+          "MetalLatched"
+        ]
+      ],
+      "action": {
+        "type": "CTU",
+        "target": "MetalC",
+        "pv": 65535,
+        "resetBit": "ResetOK"
+      }
+    },
+    {
+      "id": "N19",
+      "title": "Nonmetal CTU",
+      "branches": [
+        [
+          "DonePulse",
+          "!MetalLatched"
+        ]
+      ],
+      "action": {
+        "type": "CTU",
+        "target": "NonmetalC",
+        "pv": 65535,
+        "resetBit": "ResetOK"
+      }
+    },
+    {
+      "id": "N20",
+      "title": "Lot complete state",
+      "branches": [
+        [
+          "Total.Q"
+        ]
+      ],
+      "action": {
+        "type": "COIL",
+        "target": "LotDone"
+      }
+    },
+    {
+      "id": "N21",
+      "title": "Finish current sorting cycle",
+      "branches": [
+        [
+          "DonePulse"
+        ],
+        [
+          "ResetOK"
+        ]
+      ],
+      "action": {
+        "type": "RESET",
+        "target": "Busy"
+      }
+    },
+    {
+      "id": "N22",
+      "title": "Stop at lot target",
+      "branches": [
+        [
+          "LotDone"
+        ]
+      ],
+      "action": {
+        "type": "RESET",
+        "target": "Run"
+      }
+    },
+    {
+      "id": "N23",
+      "title": "Feed conveyor (auto or manual jog)",
+      "branches": [
+        [
+          "Run",
+          "Auto",
+          "!Busy",
+          "!FaultNow",
+          "!Fault",
+          "!LotDone"
+        ],
+        [
+          "Run",
+          "!Auto",
+          "Jog",
+          "!Busy",
+          "!FaultNow",
+          "!Fault",
+          "!LotDone"
+        ]
+      ],
+      "action": {
+        "type": "COIL",
+        "target": "M1"
+      }
+    },
+    {
+      "id": "N24",
+      "title": "Sorting conveyor motor interlock",
+      "branches": [
+        [
+          "Run",
+          "Auto",
+          "Busy",
+          "!M1",
+          "!FaultNow",
+          "!Fault",
+          "!LotDone"
+        ]
+      ],
+      "action": {
+        "type": "COIL",
+        "target": "M2"
+      }
+    },
+    {
+      "id": "N25",
+      "title": "Metal-bin diverter",
+      "branches": [
+        [
+          "M2",
+          "MetalLatched"
+        ]
+      ],
+      "action": {
+        "type": "COIL",
+        "target": "Diverter"
+      }
+    },
+    {
+      "id": "N26",
+      "title": "Alarm indication",
+      "branches": [
+        [
+          "Fault"
+        ],
+        [
+          "LotDone"
+        ]
+      ],
+      "action": {
+        "type": "COIL",
+        "target": "Alarm"
+      }
+    },
+    {
+      "id": "N27",
+      "title": "Green run indication",
+      "branches": [
+        [
+          "Run",
+          "!Fault"
+        ]
+      ],
+      "action": {
+        "type": "COIL",
+        "target": "RunLamp"
+      }
+    },
+    {
+      "id": "N28",
+      "title": "Store START scan image",
+      "branches": [
+        [
+          "Start"
+        ]
+      ],
+      "action": {
+        "type": "COIL",
+        "target": "LastStart"
+      }
+    },
+    {
+      "id": "N29",
+      "title": "Store object sensor scan image",
+      "branches": [
+        [
+          "Object"
+        ]
+      ],
+      "action": {
+        "type": "COIL",
+        "target": "LastObject"
+      }
+    },
+    {
+      "id": "N30",
+      "title": "Store mode scan image",
+      "branches": [
+        [
+          "Auto"
+        ]
+      ],
+      "action": {
+        "type": "COIL",
+        "target": "LastAuto"
+      }
+    }
+  ]
+}
