@@ -17,3 +17,6 @@ Open `index.html` in a modern browser. Start in AUTO, toggle metal sensor as nee
 - Optional browser checks: `python browser_test.py` requires installed Playwright/Chromium; set `CHROMIUM_EXECUTABLE` if needed.
 
 The evidence directory distinguishes actual browser captures, diagrams generated from rung definitions, and illustrations generated from recorded simulated states. Private assessment reports are excluded. No native CODESYS file, physical motor installation, or certified control system is claimed.
+
+## Portfolio report
+[Public-safe engineering PDF](Documentation/Conveyor_Sorting_Portfolio.pdf) (original simulation captures and verified test results).

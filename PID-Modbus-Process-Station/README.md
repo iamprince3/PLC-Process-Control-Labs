@@ -24,3 +24,6 @@ Open http://127.0.0.1:8855/. Start, advance 60 s, change setpoints and disturban
 - Optional browser tests: `python src/browser_test.py`, requires installed Playwright and Chromium; set `CHROMIUM_PATH` if needed.
 
 Original captured evidence is unchanged and may retain neutral historical labels. Public source neutralizes training-week UI and test class names. No physical PLC, external Modbus device, or certified safety validation.
+
+## Portfolio report
+[Public-safe engineering PDF](Documentation/PID_Modbus_Process_Station_Portfolio.pdf) (original simulation captures and verified test results).

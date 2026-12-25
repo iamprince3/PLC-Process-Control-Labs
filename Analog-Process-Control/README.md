@@ -22,3 +22,6 @@ Open `index.html` directly in a modern browser. Select a task, enter a normalize
 - Optional generated diagrams: `python diagrams/generate.py` (Pillow required).
 
 The original HMI captures contain a historical non-sensitive lab label. Public source changes are restricted to neutral display text and internal symbol naming; control logic is retained. Private assessment reports with personal identifiers are not included.
+
+## Portfolio report
+[Public-safe engineering PDF](Documentation/Analog_Process_Control_Portfolio.pdf) (original simulation captures and verified test results).

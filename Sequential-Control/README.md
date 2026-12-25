@@ -24,3 +24,6 @@ From this folder run `python -m http.server 8769 --bind 127.0.0.1`, then open ht
 - No physical equipment, calibrated sensor data, safety rating, or native CODESYS validation is claimed. I/O addresses are virtual.
 
 The public engineering notes replace the private training/assessment report; actual logic and original evidence are retained.
+
+## Portfolio report
+[Public-safe engineering PDF](Documentation/Water_Pump_Sequential_Control_Portfolio.pdf) (original simulation captures and verified test results).
