@@ -1,6 +1,6 @@
 # PLC Process Control Labs
 
-> Publication status: core source, original test results, MIT license and four public-safe PDF portfolio reports are available. Screenshot, generated figure, and recorded CSV evidence is still being transferred; some evidence links may be temporarily unavailable.
+> Publication status: core source, original test results, MIT license, four public-safe PDF portfolio reports, four representative original browser captures and all four recorded CSVs are available. Additional historical PNG evidence and generated figures are not yet present in Git; some image links may be unavailable.
 
 **Prince Kumar | Electrical Engineering**
 
@@ -33,3 +33,6 @@ The [MIT license](LICENSE) applies to original software only. The images, engine
 - [Analog-Process-Control](Analog-Process-Control/Documentation/Analog_Process_Control_Portfolio.pdf)
 - [PID-Modbus-Process-Station](PID-Modbus-Process-Station/Documentation/PID_Modbus_Process_Station_Portfolio.pdf)
 - [Conveyor-Sorting](Conveyor-Sorting/Documentation/Conveyor_Sorting_Portfolio.pdf)
+
+## Actual direct evidence
+See [original browser captures and recorded process CSVs](DIRECT_EVIDENCE.md) and their [SHA-256 checksums](EVIDENCE_SHA256SUMS.txt). The complete 129-file archive was prepared and checked, but its GitHub release asset has not been published successfully yet.
