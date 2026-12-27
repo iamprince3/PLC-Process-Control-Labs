@@ -27,3 +27,12 @@ The public engineering notes replace the private training/assessment report; act
 
 ## Portfolio report
 [Public-safe engineering PDF](Documentation/Water_Pump_Sequential_Control_Portfolio.pdf) (original simulation captures and verified test results).
+
+
+## Focused Automatic Water Pump Control (T5)
+
+- [Dedicated 5-page professional report (PDF)](Documentation/Water_Pump_Professional/Automatic_Water_Pump_Control_Professional_Report.pdf)
+- [Dedicated 6-slide editable PowerPoint](Documentation/Water_Pump_Professional/Automatic_Water_Pump_Control_Professional_Presentation.pptx)
+- [File SHA-256 checksums](Documentation/Water_Pump_Professional/SHA256SUMS.txt)
+
+This supplement is the exact original T5 case, based on two authentic cropped historical browser captures. The observed states match [T5 normal filling](evidence/T5.png) at 0.3 simulated seconds and [T5 contradictory probes](evidence/T5-extra.png) at 0.5 simulated seconds, and the report's 15 networks match the public task T5. The existing combined lab documentation is preserved. The dedicated report was prepared from the historical carousel without fresh run evidence; a separate cloud-only verification on 27 December 2026 reran the original `node tests.mjs` suite against source commit `d6537d4814294f51aa89839b08e951f4547b5c1c`, yielding 33/33 total including WP-01 through WP-08 (8/8). All are virtual PLC-style simulation observations, not native CODESYS or physical commissioning. No production or physical safety claims.
