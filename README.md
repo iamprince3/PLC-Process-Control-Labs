@@ -33,3 +33,14 @@ The [MIT license](LICENSE) applies to original software only. The images, engine
 - [Conveyor-Sorting](Conveyor-Sorting/Documentation/Conveyor_Sorting_Portfolio.pdf)
 
 This complete restore package includes the original reviewed screenshots, diagrams, data CSVs and four public-safe PDF reports. No private assessment reports are included.
+
+
+
+## Corporate technical portfolio
+
+New professional evidence-based report and editable PowerPoint. The original SOP, source and recorded evidence remain preserved.
+
+- **Analog Process Control:** [PDF report](Analog-Process-Control/Documentation/Corporate_Portfolio/Analog_Process_Control_Corporate_Portfolio.pdf) · [PowerPoint](Analog-Process-Control/Documentation/Corporate_Portfolio/Analog_Process_Control_Corporate_Presentation.pptx) · [Evidence index](Analog-Process-Control/Documentation/Corporate_Portfolio/README.md)
+- **Conveyor Sorting:** [PDF report](Conveyor-Sorting/Documentation/Corporate_Portfolio/Conveyor_Sorting_Corporate_Portfolio.pdf) · [PowerPoint](Conveyor-Sorting/Documentation/Corporate_Portfolio/Conveyor_Sorting_Corporate_Presentation.pptx) · [Evidence index](Conveyor-Sorting/Documentation/Corporate_Portfolio/README.md)
+- **PID Modbus Process Station:** [PDF report](PID-Modbus-Process-Station/Documentation/Corporate_Portfolio/PID_Modbus_Process_Station_Corporate_Portfolio.pdf) · [PowerPoint](PID-Modbus-Process-Station/Documentation/Corporate_Portfolio/PID_Modbus_Process_Station_Corporate_Presentation.pptx) · [Evidence index](PID-Modbus-Process-Station/Documentation/Corporate_Portfolio/README.md)
+- **Sequential Control:** [PDF report](Sequential-Control/Documentation/Corporate_Portfolio/Sequential_Control_Corporate_Portfolio.pdf) · [PowerPoint](Sequential-Control/Documentation/Corporate_Portfolio/Sequential_Control_Corporate_Presentation.pptx) · [Evidence index](Sequential-Control/Documentation/Corporate_Portfolio/README.md)
