@@ -4,6 +4,15 @@
 
 Four independently runnable PLC-style educational software simulations. The underlying logic, evidence JSON/CSV and original screenshots are from the original working projects. They are separate from the native CODESYS portfolio and are not hardware-control or safety-certified applications.
 
+## Actual screenshot evidence
+
+Four original browser captures from independent educational PLC-style software simulations. These are not native CODESYS or physical PLC runs. Click any capture for its full-size original.
+
+| Original screenshot | Original screenshot |
+|:---:|:---:|
+| **Sequential Control – automatic water pump**<br>[![Sequential Control – automatic water pump — actual software capture](Sequential-Control/evidence/T5.png)](Sequential-Control/evidence/T5.png)<br><sub>0.3 simulated seconds; pump ON, alarm OFF and evaluated ladder-equivalent states.</sub> | **Analog Process Control – tank hysteresis**<br>[![Analog Process Control – tank hysteresis — actual software capture](Analog-Process-Control/screenshots/04_tank_hysteresis.png)](Analog-Process-Control/screenshots/04_tank_hysteresis.png)<br><sub>50% modeled water level with pump ON and valid synthetic sensor signal.</sub> |
+| **PID and Modbus process station**<br>[![PID and Modbus process station — actual software capture](PID-Modbus-Process-Station/evidence/HMI_02_PID_Running_Modbus_Read.png)](PID-Modbus-Process-Station/evidence/HMI_02_PID_Running_Modbus_Read.png)<br><sub>Running dual simulated loops at 45 °C / 50%; local loopback Modbus registers shown.</sub> | **Conveyor Sorting – metal-object scenario**<br>[![Conveyor Sorting – metal-object scenario — actual software capture](Conveyor-Sorting/evidence/02_metal_sort.png)](Conveyor-Sorting/evidence/02_metal_sort.png)<br><sub>Actual browser HMI in SORTING state, virtual motor/diverter commands.</sub> |
+
 | Lab | Core capability | Recorded original verification |
 |---|---|---|
 | [Sequential Control](Sequential-Control/) | Five Ladder-inspired sequential and interlocking systems | 33/33 logic scenarios; 7 browser captures |
