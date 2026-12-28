@@ -48,3 +48,12 @@ New professional evidence-based report and editable PowerPoint. The original SOP
 ### Focused pump-control case
 
 [Automatic Water Pump Control (T5) professional PDF](Sequential-Control/Documentation/Water_Pump_Professional/Automatic_Water_Pump_Control_Professional_Report.pdf) · [Editable PPTX](Sequential-Control/Documentation/Water_Pump_Professional/Automatic_Water_Pump_Control_Professional_Presentation.pptx) · [Evidence and provenance](Sequential-Control/#focused-automatic-water-pump-control-t5). This is the individual case within the Sequential Control lab, not another separate implementation.
+
+
+## Reproduction reference index
+
+Educational Python/browser logic, not physical CODESYS ladder deployment.
+
+- Recorded verification material: [Conveyor-Sorting/evidence/test-results.json](https://github.com/iamprince3/PLC-Process-Control-Labs/blob/8f87779a2e4215b7c2f52321fce5cc1f7541d982/Conveyor-Sorting/evidence/test-results.json)
+- Recorded verification material: [VERIFICATION.md](https://github.com/iamprince3/PLC-Process-Control-Labs/blob/8f87779a2e4215b7c2f52321fce5cc1f7541d982/VERIFICATION.md)
+- Project-specific technical documentation: [Analog-Process-Control/Documentation/Industrial_SOP/Analog_Process_Control_README_SOP.md](https://github.com/iamprince3/PLC-Process-Control-Labs/blob/8f87779a2e4215b7c2f52321fce5cc1f7541d982/Analog-Process-Control/Documentation/Industrial_SOP/Analog_Process_Control_README_SOP.md)
